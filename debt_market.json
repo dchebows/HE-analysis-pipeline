@@ -1,24 +1,24 @@
 {
-  "as_of": "2026-11-27",
-  "generated": "2026-11-28 03:58 UTC",
+  "as_of": "2026-11-30",
+  "generated": "2026-12-01 01:02 UTC",
   "risk": {
-    "score": 92,
+    "score": 91,
     "regime": "HIGH STRESS",
     "components": {
       "Rate Vol (MOVE)": {
-        "pct": 77.64423076923077,
+        "pct": 77.10843373493977,
         "weight": 0.25
       },
       "HY Credit": {
-        "pct": 96.57534246575342,
+        "pct": 94.73684210526315,
         "weight": 0.3
       },
       "IG Credit (BBB)": {
-        "pct": 94.06392694063926,
+        "pct": 93.59267734553775,
         "weight": 0.2
       },
       "Yield Curve (2-10)": {
-        "pct": 99.27884615384616,
+        "pct": 98.3132530120482,
         "weight": 0.25
       }
     }
@@ -26,112 +26,52 @@
   "panels": {
     "MOVE": {
       "metrics": {
-        "last": 95.29519653320312,
-        "d1": 97.54000091552734,
-        "w1": 106.30999755859375,
-        "m1": 94.55000305175781,
-        "last_dt": "2026-11-27",
+        "last": 94.3667984008789,
+        "d1": 95.30000305175781,
+        "w1": 100.91000366210938,
+        "m1": 100.19999694824219,
+        "last_dt": "2026-11-30",
         "dod": [
-          -224.48043823242188,
-          -2.3014192754296614
+          -93.32046508789062,
+          -0.9792283536151358
         ],
         "wow": [
-          -1101.4801025390625,
-          -10.361020861955827
+          -654.3205261230469,
+          -6.4841988145595275
         ],
         "mom": [
-          74.51934814453125,
-          0.7881474959206436
+          -583.3198547363281,
+          -5.8215556137954705
         ]
       },
       "trend": {
         "trend": "Rising",
         "change": true,
-        "score": 40,
-        "strength": "Moderate",
-        "z": 0.03452295209529694
+        "score": 75,
+        "strength": "Strong",
+        "z": -0.0839547080209071
       },
       "kind": "vol",
       "name": "MOVE"
     },
     "HY_OAS": {
       "metrics": {
-        "last": 3.77,
+        "last": 3.68,
         "d1": 3.77,
-        "w1": 3.52,
-        "m1": 3.18,
-        "last_dt": "2026-11-26",
+        "w1": 3.76,
+        "m1": 3.14,
+        "last_dt": "2026-11-27",
         "dod": [
-          0.0,
-          0.0
+          -8.999999999999986,
+          -2.3872679045092826
         ],
         "wow": [
-          25.0,
-          7.102272727272729
+          -7.999999999999963,
+          -2.127659574468077
         ],
         "mom": [
-          58.999999999999986,
-          18.55345911949684
-        ]
-      },
-      "trend": {
-        "trend": "Rising",
-        "change": true,
-        "score": 16,
-        "strength": "Weak",
-        "z": 1.926530616908724
-      },
-      "kind": "credit",
-      "name": "HY OAS"
-    },
-    "BBB_OAS": {
-      "metrics": {
-        "last": 1.24,
-        "d1": 1.24,
-        "w1": 1.17,
-        "m1": 1.09,
-        "last_dt": "2026-11-26",
-        "dod": [
-          0.0,
-          0.0
-        ],
-        "wow": [
-          7.000000000000006,
-          5.982905982905984
-        ],
-        "mom": [
-          14.999999999999991,
-          13.761467889908241
-        ]
-      },
-      "trend": {
-        "trend": "Rising",
-        "change": true,
-        "score": 17,
-        "strength": "Weak",
-        "z": 2.074351850901089
-      },
-      "kind": "credit",
-      "name": "BBB OAS"
-    },
-    "CCC_OAS": {
-      "metrics": {
-        "last": 14.17,
-        "d1": 14.17,
-        "w1": 13.61,
-        "m1": 13.21,
-        "last_dt": "2026-11-26",
-        "dod": [
-          0.0,
-          0.0
-        ],
-        "wow": [
-          56.00000000000005,
-          4.114621601763413
-        ],
-        "mom": [
-          95.99999999999991,
-          7.267221801665391
+          54.0,
+          17.19745222929936
         ]
       },
       "trend": {
@@ -139,29 +79,89 @@
         "change": true,
         "score": 13,
         "strength": "Weak",
-        "z": 1.535220203988221
+        "z": 1.5876025729738554
+      },
+      "kind": "credit",
+      "name": "HY OAS"
+    },
+    "BBB_OAS": {
+      "metrics": {
+        "last": 1.22,
+        "d1": 1.24,
+        "w1": 1.22,
+        "m1": 1.07,
+        "last_dt": "2026-11-27",
+        "dod": [
+          -2.0000000000000018,
+          -1.6129032258064502
+        ],
+        "wow": [
+          0.0,
+          0.0
+        ],
+        "mom": [
+          14.999999999999991,
+          14.018691588785037
+        ]
+      },
+      "trend": {
+        "trend": "Rising",
+        "change": true,
+        "score": 15,
+        "strength": "Weak",
+        "z": 1.7513230771921016
+      },
+      "kind": "credit",
+      "name": "BBB OAS"
+    },
+    "CCC_OAS": {
+      "metrics": {
+        "last": 14.09,
+        "d1": 14.17,
+        "w1": 14.02,
+        "m1": 13.07,
+        "last_dt": "2026-11-27",
+        "dod": [
+          -8.000000000000007,
+          -0.5645730416372619
+        ],
+        "wow": [
+          7.000000000000028,
+          0.4992867332382245
+        ],
+        "mom": [
+          101.99999999999996,
+          7.804131599081865
+        ]
+      },
+      "trend": {
+        "trend": "Rising",
+        "change": false,
+        "score": 0,
+        "strength": "-",
+        "z": 1.4220158038558761
       },
       "kind": "credit",
       "name": "CCC OAS"
     },
     "CURVE": {
       "metrics": {
-        "last": 0.23999999999999932,
-        "d1": 0.28000000000000025,
-        "w1": 0.27000000000000046,
-        "m1": 0.3200000000000003,
-        "last_dt": "2026-11-25",
+        "last": 0.25,
+        "d1": 0.23999999999999932,
+        "w1": 0.29000000000000004,
+        "m1": 0.3799999999999999,
+        "last_dt": "2026-11-27",
         "dod": [
-          -4.000000000000092,
-          -14.285714285714601
+          1.0000000000000675,
+          4.166666666666963
         ],
         "wow": [
-          -3.0000000000001137,
-          -11.111111111111516
+          -4.0000000000000036,
+          -13.793103448275868
         ],
         "mom": [
-          -8.000000000000096,
-          -25.000000000000277
+          -12.99999999999999,
+          -34.21052631578946
         ]
       },
       "trend": {
@@ -169,78 +169,78 @@
         "change": false,
         "score": 0,
         "strength": "-",
-        "z": -1.4923797196583215
+        "z": -1.302037626091332
       },
       "kind": "curve",
       "name": "2-10 Spread",
-      "regime": "Bull Flattener",
-      "interp": "Long-end rallying faster",
-      "spread_level": 0.23999999999999932,
+      "regime": "Bear Flattener",
+      "interp": "Front-end selling off faster",
+      "spread_level": 0.25,
       "m2": {
-        "last": 4.61,
-        "d1": 4.63,
-        "w1": 4.8,
-        "m1": 4.68,
-        "last_dt": "2026-11-25",
+        "last": 4.69,
+        "d1": 4.61,
+        "w1": 4.63,
+        "m1": 4.67,
+        "last_dt": "2026-11-27",
         "dod": [
-          -1.9999999999999574,
-          -0.4319654427645703
+          8.000000000000007,
+          1.7353579175704903
         ],
         "wow": [
-          -18.99999999999995,
-          -3.9583333333333193
+          6.00000000000005,
+          1.2958963282937441
         ],
         "mom": [
-          -6.99999999999994,
-          -1.4957264957264793
+          2.000000000000046,
+          0.4282655246252709
         ]
       },
       "m10": {
-        "last": 4.85,
-        "d1": 4.91,
-        "w1": 5.07,
-        "m1": 5.0,
-        "last_dt": "2026-11-25",
+        "last": 4.94,
+        "d1": 4.85,
+        "w1": 4.92,
+        "m1": 5.05,
+        "last_dt": "2026-11-27",
         "dod": [
-          -6.00000000000005,
-          -1.2219959266802527
+          9.000000000000075,
+          1.8556701030927991
         ],
         "wow": [
-          -22.000000000000064,
-          -4.3392504930966584
+          2.000000000000046,
+          0.40650406504065817
         ],
         "mom": [
-          -15.000000000000036,
-          -3.0000000000000027
+          -10.999999999999943,
+          -2.178217821782169
         ]
       }
     },
     "Y2": {
       "metrics": {
-        "last": 4.61,
-        "d1": 4.63,
-        "w1": 4.8,
-        "m1": 4.68,
-        "last_dt": "2026-11-25",
+        "last": 4.69,
+        "d1": 4.61,
+        "w1": 4.63,
+        "m1": 4.67,
+        "last_dt": "2026-11-27",
         "dod": [
-          -1.9999999999999574,
-          -0.4319654427645703
+          8.000000000000007,
+          1.7353579175704903
         ],
         "wow": [
-          -18.99999999999995,
-          -3.9583333333333193
+          6.00000000000005,
+          1.2958963282937441
         ],
         "mom": [
-          -6.99999999999994,
-          -1.4957264957264793
+          2.000000000000046,
+          0.4282655246252709
         ]
       },
       "trend": {
-        "trend": "Falling",
+        "trend": "Rising",
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": -0.49433503876427903
+        "z": -0.005755057540416411
       },
       "kind": "rate",
       "name": "2-Yr Yield"
@@ -248,23 +248,22 @@
   },
   "highlights": {
     "risk_off": [
-      "HY OAS +59 bps MoM \u2014 investors demanding MORE yield for junk-rated borrowers (spreads widening = rising credit fear). \u2192 Watch equity weakness; refinancing pricier.",
+      "HY OAS +54 bps MoM \u2014 investors demanding MORE yield for junk-rated borrowers (spreads widening = rising credit fear). \u2192 Watch equity weakness; refinancing pricier.",
       "BBB OAS +15 bps MoM \u2014 investors demanding MORE yield for lowest investment-grade borrowers (spreads widening = rising credit fear). \u2192 Watch equity weakness; refinancing pricier.",
-      "CCC OAS +96 bps MoM \u2014 investors demanding MORE yield for the riskiest (CCC-rated) borrowers (spreads widening = rising credit fear). \u2192 Watch equity weakness; refinancing pricier."
+      "CCC OAS +102 bps MoM \u2014 investors demanding MORE yield for the riskiest (CCC-rated) borrowers (spreads widening = rising credit fear). \u2192 Watch equity weakness; refinancing pricier."
     ],
     "risk_on": [
-      "Bond volatility (MOVE) -10% WoW \u2014 rates calming. \u2192 Supportive for risk assets."
+      "Bond volatility (MOVE) -6% WoW \u2014 rates calming. \u2192 Supportive for risk assets."
     ],
     "curve": [
-      "2-10 spread flat at +24 bps \u2014 barely positive, nearly inverted. \u2192 Watch closely.",
-      "Regime: Bull Flattener \u2014 long rates falling faster \u2014 flight-to-safety. \u2192 Defensive/risk-OFF tone."
+      "2-10 spread positive at +25 bps \u2014 normal upward slope. \u2192 Healthy baseline.",
+      "Regime: Bear Flattener \u2014 short rates rising faster \u2014 Fed staying higher. \u2192 Squeezes bank margins."
     ],
     "trend": [
-      "MOVE: possible reversal \u2014 volatility turning UP [moderate, 40/100]",
-      "HY OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 16/100]",
-      "BBB OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 17/100]",
-      "CCC OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 13/100]",
-      "2-Yr Yield: possible reversal \u2014 short-term yields turning DOWN [early/low-conviction, 35/100]"
+      "MOVE: possible reversal \u2014 volatility turning UP [high-conviction, 75/100]",
+      "HY OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 13/100]",
+      "BBB OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 15/100]",
+      "2-Yr Yield: possible reversal \u2014 short-term yields turning UP [early/low-conviction, 35/100]"
     ]
   }
 }
