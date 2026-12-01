@@ -1,0 +1,203 @@
+16:39:24 | INFO  | ======================================================================
+16:39:24 | INFO  | ETL PIPELINE START
+16:39:24 | INFO  | ======================================================================
+16:39:24 | INFO  | 
+📋 PIPELINE PLAN:
+16:39:24 | INFO  |    HTML Files: 1 new / 10 total
+16:39:24 | INFO  |    Master needs propagation: False
+16:39:24 | INFO  | 
+======================================================================
+16:39:24 | INFO  | STAGE 1: HTML PARSING
+16:39:24 | INFO  | ======================================================================
+16:39:24 | INFO  | 
+Processing: DECEMBER 1, 2026.html
+16:39:24 | INFO  |   ✅ Saved: RR_12-01-2026.csv (36 rows)
+16:39:24 | INFO  | 
+✅ HTML parsing complete: 1 success, 0 errors
+16:39:24 | INFO  | 
+======================================================================
+16:39:24 | INFO  | STAGE 2: MASTER AGGREGATION
+16:39:24 | INFO  | ======================================================================
+16:39:24 | INFO  | ✅ Backed up master to: risk_ranges_master_backup_20261201_163924.csv
+16:39:24 | INFO  | Loaded existing master: 77,428 rows
+16:39:24 | INFO  |   Loaded: RR_12-01-2026.csv (36 rows)
+16:39:24 | INFO  | Combined new data: 36 rows
+16:39:24 | INFO  | ✅ Saved master CSV: 77,464 total rows
+16:39:24 | INFO  |    Date range: 2017-01-03 to 2026-12-01
+16:39:24 | INFO  | 
+======================================================================
+16:39:24 | INFO  | STAGE 3: TICKER SUBSETTING
+16:39:24 | INFO  | ======================================================================
+16:39:24 | INFO  | Loaded master: 77,464 rows
+16:39:24 | INFO  | Creating subsets for 9 tickers
+16:39:24 | INFO  |   ✅ UST10Y: 2462 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ SPX: 2462 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ COMPQ: 2462 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ RUT: 2461 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ VIX: 2462 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ USD: 2462 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ GOLD: 2460 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ AAPL: 2460 rows | 2017-01-03 to 2026-12-01
+16:39:24 | INFO  |   ✅ BITCOIN: 831 rows | 2023-08-01 to 2026-12-01
+16:39:24 | INFO  | ✅ Ticker subsetting complete
+16:39:24 | INFO  | 
+======================================================================
+16:39:24 | INFO  | STAGE 4: ENRICHMENT
+16:39:24 | INFO  | ======================================================================
+16:39:24 | INFO  | Enriching 9 tickers
+16:39:24 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:24 | INFO  | Enriching: SPX
+16:39:24 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:24 | INFO  |   Loaded 2462 rows from SPX.csv
+16:39:24 | INFO  |   Yahoo ticker: ^GSPC
+16:39:24 | INFO  |   OHLC prefix: GSPC
+16:39:24 | INFO  |   Vol prefix: VIX
+16:39:24 | INFO  |   Downloading ^GSPC OHLC...
+16:39:25 | INFO  |     Downloaded 2492 days (2017-01-03 to 2026-12-01)
+16:39:25 | INFO  |   Downloading ^VIX volatility...
+16:39:25 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:25 | WARNING |   ⚠️  30 trading days missing from original CSV
+16:39:25 | INFO  |   ✓ Enrichment complete: 2492 rows
+16:39:25 | INFO  |   ✅ Saved: SPX_enriched.csv (2492 rows)
+16:39:25 | WARNING |   ⚠️  30 rows need manual update
+16:39:25 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:25 | INFO  | Enriching: GOLD
+16:39:25 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:25 | INFO  |   Loaded 2460 rows from GOLD.csv
+16:39:25 | INFO  |   Yahoo ticker: GC=F
+16:39:25 | INFO  |   OHLC prefix: GC
+16:39:25 | INFO  |   Vol prefix: GVZ
+16:39:25 | INFO  |   Downloading GC=F OHLC...
+16:39:25 | INFO  |     Downloaded 2494 days (2017-01-03 to 2026-12-01)
+16:39:25 | INFO  |   Downloading ^GVZ volatility...
+16:39:26 | INFO  |     Downloaded 2491 days (2017-01-03 to 2026-11-30)
+16:39:26 | WARNING |   ⚠️  35 trading days missing from original CSV
+16:39:26 | INFO  |   ✓ Enrichment complete: 2494 rows
+16:39:26 | INFO  |   ✅ Saved: GOLD_enriched.csv (2494 rows)
+16:39:26 | WARNING |   ⚠️  35 rows need manual update
+16:39:26 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:26 | INFO  | Enriching: UST10Y
+16:39:26 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:26 | INFO  |   Loaded 2462 rows from UST10Y.csv
+16:39:26 | INFO  |   Yahoo ticker: ^TNX
+16:39:26 | INFO  |   OHLC prefix: TNX
+16:39:26 | INFO  |   Vol prefix: VIX
+16:39:26 | INFO  |   Downloading ^TNX OHLC...
+16:39:26 | INFO  |     Downloaded 2492 days (2017-01-03 to 2026-12-01)
+16:39:26 | INFO  |   Downloading ^VIX volatility...
+16:39:26 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:26 | WARNING |   ⚠️  30 trading days missing from original CSV
+16:39:26 | INFO  |   ✓ Enrichment complete: 2492 rows
+16:39:26 | INFO  |   ✅ Saved: UST10Y_enriched.csv (2492 rows)
+16:39:26 | WARNING |   ⚠️  30 rows need manual update
+16:39:26 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:26 | INFO  | Enriching: COMPQ
+16:39:26 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:26 | INFO  |   Loaded 2462 rows from COMPQ.csv
+16:39:26 | INFO  |   Yahoo ticker: ^IXIC
+16:39:26 | INFO  |   OHLC prefix: IXIC
+16:39:26 | INFO  |   Vol prefix: VIX
+16:39:26 | INFO  |   Downloading ^IXIC OHLC...
+16:39:27 | INFO  |     Downloaded 2492 days (2017-01-03 to 2026-12-01)
+16:39:27 | INFO  |   Downloading ^VIX volatility...
+16:39:27 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:27 | WARNING |   ⚠️  30 trading days missing from original CSV
+16:39:27 | INFO  |   ✓ Enrichment complete: 2492 rows
+16:39:27 | INFO  |   ✅ Saved: COMPQ_enriched.csv (2492 rows)
+16:39:27 | WARNING |   ⚠️  30 rows need manual update
+16:39:27 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:27 | INFO  | Enriching: RUT
+16:39:27 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:27 | INFO  |   Loaded 2461 rows from RUT.csv
+16:39:27 | INFO  |   Yahoo ticker: ^RUT
+16:39:27 | INFO  |   OHLC prefix: RUT
+16:39:27 | INFO  |   Vol prefix: VIX
+16:39:27 | INFO  |   Downloading ^RUT OHLC...
+16:39:27 | INFO  |     Downloaded 2492 days (2017-01-03 to 2026-12-01)
+16:39:27 | INFO  |   Downloading ^VIX volatility...
+16:39:27 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:27 | WARNING |   ⚠️  31 trading days missing from original CSV
+16:39:27 | INFO  |   ✓ Enrichment complete: 2492 rows
+16:39:27 | INFO  |   ✅ Saved: RUT_enriched.csv (2492 rows)
+16:39:27 | WARNING |   ⚠️  31 rows need manual update
+16:39:27 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:27 | INFO  | Enriching: VIX
+16:39:27 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:27 | INFO  |   Loaded 2462 rows from VIX.csv
+16:39:27 | INFO  |   Yahoo ticker: ^VIX
+16:39:27 | INFO  |   OHLC prefix: VIX
+16:39:27 | INFO  |   Vol prefix: VIXI
+16:39:27 | INFO  |   Downloading ^VIX OHLC...
+16:39:28 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:28 | INFO  |   Downloading ^VIX volatility...
+16:39:28 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:28 | WARNING |   ⚠️  33 trading days missing from original CSV
+16:39:28 | INFO  |   ✓ Enrichment complete: 2495 rows
+16:39:28 | INFO  |   ✅ Saved: VIX_enriched.csv (2495 rows)
+16:39:28 | WARNING |   ⚠️  33 rows need manual update
+16:39:28 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:28 | INFO  | Enriching: USD
+16:39:28 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:28 | INFO  |   Loaded 2462 rows from USD.csv
+16:39:28 | INFO  |   Yahoo ticker: DX-Y.NYB
+16:39:28 | INFO  |   OHLC prefix: DX
+16:39:28 | INFO  |   Vol prefix: VIX
+16:39:28 | INFO  |   Downloading DX-Y.NYB OHLC...
+16:39:28 | INFO  |     Downloaded 2494 days (2017-01-03 to 2026-12-01)
+16:39:28 | INFO  |   Downloading ^VIX volatility...
+16:39:28 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:28 | WARNING |   ⚠️  32 trading days missing from original CSV
+16:39:28 | INFO  |   ✓ Enrichment complete: 2494 rows
+16:39:28 | INFO  |   ✅ Saved: USD_enriched.csv (2494 rows)
+16:39:28 | WARNING |   ⚠️  32 rows need manual update
+16:39:28 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:28 | INFO  | Enriching: AAPL
+16:39:28 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:28 | INFO  |   Loaded 2460 rows from AAPL.csv
+16:39:28 | INFO  |   Yahoo ticker: AAPL
+16:39:28 | INFO  |   OHLC prefix: AAPL
+16:39:28 | INFO  |   Vol prefix: VIX
+16:39:28 | INFO  |   Downloading AAPL OHLC...
+16:39:29 | INFO  |     Downloaded 2492 days (2017-01-03 to 2026-12-01)
+16:39:29 | INFO  |   Downloading ^VIX volatility...
+16:39:29 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:29 | WARNING |   ⚠️  32 trading days missing from original CSV
+16:39:29 | INFO  |   ✓ Enrichment complete: 2492 rows
+16:39:29 | INFO  |   ✅ Saved: AAPL_enriched.csv (2492 rows)
+16:39:29 | WARNING |   ⚠️  32 rows need manual update
+16:39:29 | INFO  | 
+──────────────────────────────────────────────────────────────────────
+16:39:29 | INFO  | Enriching: BITCOIN
+16:39:29 | INFO  | ──────────────────────────────────────────────────────────────────────
+16:39:29 | INFO  |   Loaded 831 rows from BITCOIN.csv
+16:39:29 | INFO  |   ⚠️  Row count changed (3620 → 831) - re-enriching
+16:39:29 | INFO  |   Yahoo ticker: BTC-USD
+16:39:29 | INFO  |   OHLC prefix: BTC
+16:39:29 | INFO  |   Vol prefix: VIX
+16:39:29 | INFO  |   Downloading BTC-USD OHLC...
+16:39:30 | INFO  |     Downloaded 3621 days (2017-01-02 to 2026-12-01)
+16:39:30 | INFO  |   Downloading ^VIX volatility...
+16:39:30 | INFO  |     Downloaded 2495 days (2017-01-03 to 2026-12-01)
+16:39:30 | WARNING |   ⚠️  2790 trading days missing from original CSV
+16:39:30 | INFO  |   ✓ Enrichment complete: 3621 rows
+16:39:30 | INFO  |   ✅ Saved: BITCOIN_enriched.csv (3621 rows)
+16:39:30 | WARNING |   ⚠️  2790 rows need manual update
+16:39:30 | INFO  | 
+======================================================================
+16:39:30 | INFO  | ✅ Enrichment complete:
+16:39:30 | INFO  |    Success: 9
+16:39:30 | INFO  |    Skipped (up-to-date): 0
+16:39:30 | INFO  |    Errors:  0
+16:39:30 | INFO  | ======================================================================
+16:39:30 | INFO  | 
+======================================================================
+16:39:30 | INFO  | ✅ PIPELINE COMPLETE
+16:39:30 | INFO  | ======================================================================
