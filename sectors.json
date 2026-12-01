@@ -1,115 +1,115 @@
 {
-  "as_of": "2026-11-27",
-  "generated": "2026-11-28 04:47 UTC",
+  "as_of": "2026-11-30",
+  "generated": "2026-12-01 11:57 UTC",
   "benchmark": "SPY",
   "performance": [
     {
       "sector": "Consumer Discretionary",
       "ticker": "XLY",
-      "price": 119.97000122070312,
-      "d1": 2.110820837539862,
-      "mtd": 3.9781626595152275,
-      "qtd": 10.226024675946999,
-      "ytd": 1.0935666138291555
+      "price": 120.29000091552734,
+      "d1": 0.2667330929133849,
+      "mtd": 4.255506828731459,
+      "qtd": 10.520033960760621,
+      "ytd": 1.3632100941913805
     },
     {
       "sector": "Financial Select Sector",
       "ticker": "XLF",
-      "price": 57.15999984741211,
-      "d1": 1.1502416301280016,
-      "mtd": 1.1502416301280016,
-      "qtd": 7.041195157477698,
-      "ytd": 5.640194701997392
+      "price": 56.869998931884766,
+      "d1": -0.5073493987080124,
+      "mtd": 0.6370564874258466,
+      "qtd": 6.498122297476372,
+      "ytd": 5.104229809382854
     },
     {
       "sector": "Health Care Select Sector",
       "ticker": "XLV",
-      "price": 184.1999969482422,
-      "d1": 0.2831033826198093,
-      "mtd": -0.3624158525674215,
-      "qtd": 9.36943293602679,
-      "ytd": 20.46765283626213
+      "price": 183.3000030517578,
+      "d1": -0.4885960431026848,
+      "mtd": -0.8492411461548888,
+      "qtd": 8.835058214337522,
+      "ytd": 19.879040688173767
     },
     {
       "sector": "Technology Select Sector",
       "ticker": "XLK",
-      "price": 160.14999389648438,
-      "d1": 2.798639706174022,
-      "mtd": -10.784915159481168,
-      "qtd": -18.186465442409006,
-      "ytd": 11.63969009840866
+      "price": 161.85000610351562,
+      "d1": 1.061512501917461,
+      "mtd": -9.837885880302776,
+      "qtd": -17.31800454481961,
+      "ytd": 12.82475936590519
     },
     {
       "sector": "Consumer Staples Select Sector",
       "ticker": "XLP",
-      "price": 92.68000030517578,
-      "d1": 0.41169798575724226,
-      "mtd": 3.645719305508366,
-      "qtd": 14.987595607626858,
-      "ytd": 21.60862409677633
+      "price": 91.20999908447266,
+      "d1": -1.5861040309265384,
+      "mtd": 2.0017903737208798,
+      "qtd": 13.163772718628785,
+      "ytd": 19.679796788918136
     },
     {
       "sector": "Industrial Select Sector",
       "ticker": "XLI",
-      "price": 165.55999755859375,
-      "d1": 1.6017187230636054,
-      "mtd": -1.0991615322449966,
-      "qtd": -0.8504001708458109,
-      "ytd": 7.581865520833775
+      "price": 166.9499969482422,
+      "d1": 0.8395744202378985,
+      "mtd": -0.2688153910689217,
+      "qtd": -0.01796549291198657,
+      "ytd": 8.485095344561433
     },
     {
       "sector": "Materials Select Sector",
       "ticker": "XLB",
-      "price": 52.150001525878906,
-      "d1": 1.8355837887356508,
-      "mtd": -1.1186957410143195,
-      "qtd": 7.0841903673334095,
-      "ytd": 16.47132393723019
+      "price": 51.84000015258789,
+      "d1": -0.5944417338840879,
+      "mtd": -1.7064874805386432,
+      "qtd": 6.447637249398097,
+      "ytd": 15.77896977973996
     },
     {
       "sector": "The Energy Select Sector",
       "ticker": "XLE",
-      "price": 61.66999816894531,
-      "d1": 1.2643622722065206,
-      "mtd": -11.925162631306607,
-      "qtd": 0.2764197869029372,
-      "ytd": 40.66699272902974
+      "price": 62.220001220703125,
+      "d1": 0.8918486591341868,
+      "mtd": -11.139668375199296,
+      "qtd": 1.1707336922001987,
+      "ytd": 41.92152941752796
     },
     {
       "sector": "Utilities Select Sector",
       "ticker": "XLU",
-      "price": 43.72999954223633,
-      "d1": 0.2751637931788453,
-      "mtd": 0.6907649895291357,
-      "qtd": 10.877284647322805,
-      "ytd": 4.574327543026824
+      "price": 43.560001373291016,
+      "d1": -0.38874495935249387,
+      "mtd": 0.29933471609886464,
+      "qtd": 10.446254792189436,
+      "ytd": 4.167800115926545
     },
     {
       "sector": "Real Estate Select Sector",
       "ticker": "XLRE",
-      "price": 44.13999938964844,
-      "d1": 0.6383921007761861,
-      "mtd": 2.246933661908068,
-      "qtd": 7.895379013159909,
-      "ytd": 12.028227423855453
+      "price": 43.689998626708984,
+      "d1": -1.0194852042634706,
+      "mtd": 1.20454130141181,
+      "qtd": 6.7954015880367535,
+      "ytd": 10.886116220670615
     },
     {
       "sector": "Communications Services Sector",
       "ticker": "XLC",
-      "price": 107.4800033569336,
-      "d1": 1.9927938491643093,
-      "mtd": 7.587589304581854,
-      "qtd": -3.1449921829129646,
-      "ytd": -7.866315692887527
+      "price": 109.26000213623047,
+      "d1": 1.6561208817472917,
+      "mtd": 9.369369837223541,
+      "qtd": -1.5409561734362032,
+      "ytd": -6.340470507954299
     },
     {
       "sector": "S&P 500 (SPY)",
       "ticker": "SPY",
-      "price": 728.3200073242188,
-      "d1": 1.6213192297017676,
-      "mtd": -3.625676764028507,
-      "qtd": -4.49890475576894,
-      "ytd": 7.638534337219194
+      "price": 732.9199829101562,
+      "d1": 0.6315871512080795,
+      "mtd": -3.0169889214063716,
+      "qtd": -3.895732108943384,
+      "ytd": 8.318365489841772
     }
   ],
   "callouts": {
@@ -121,28 +121,10 @@
         "text": "\ud83d\udfe2 **XLF** rotated Weakening \u2192 **Leading** \u2014 showing leadership \u2014 overweight candidate"
       },
       {
-        "ticker": "XLV",
-        "from": "Weakening",
-        "to": "Leading",
-        "text": "\ud83d\udfe2 **XLV** rotated Weakening \u2192 **Leading** \u2014 showing leadership \u2014 overweight candidate"
-      },
-      {
         "ticker": "XLK",
         "from": "Improving",
         "to": "Lagging",
         "text": "\ud83d\udd34 **XLK** rotated Improving \u2192 **Lagging** \u2014 underperforming \u2014 underweight/avoid"
-      },
-      {
-        "ticker": "XLI",
-        "from": "Lagging",
-        "to": "Leading",
-        "text": "\ud83d\udfe2 **XLI** rotated Lagging \u2192 **Leading** \u2014 showing leadership \u2014 overweight candidate"
-      },
-      {
-        "ticker": "XLB",
-        "from": "Weakening",
-        "to": "Leading",
-        "text": "\ud83d\udfe2 **XLB** rotated Weakening \u2192 **Leading** \u2014 showing leadership \u2014 overweight candidate"
       },
       {
         "ticker": "XLC",
@@ -166,44 +148,44 @@
     ],
     "accel": [
       {
-        "ticker": "XLRE",
-        "delta": 1.36
+        "ticker": "XLF",
+        "delta": 1.11
+      },
+      {
+        "ticker": "XLI",
+        "delta": 1.07
       },
       {
         "ticker": "XLB",
-        "delta": 1.28
-      },
-      {
-        "ticker": "XLY",
-        "delta": 1.27
+        "delta": 1.03
       }
     ],
     "decel": [
       {
         "ticker": "XLK",
-        "delta": -1.19
+        "delta": -1.11
       },
       {
         "ticker": "XLE",
-        "delta": 0.14
+        "delta": -0.05
       },
       {
-        "ticker": "XLC",
-        "delta": 0.49
+        "ticker": "XLU",
+        "delta": 0.19
       }
     ],
     "perf_snapshot": {
       "best_ytd": {
         "ticker": "XLE",
-        "val": 40.67
+        "val": 41.92
       },
       "worst_ytd": {
         "ticker": "XLC",
-        "val": -7.87
+        "val": -6.34
       },
       "best_1d": {
-        "ticker": "XLK",
-        "val": 2.8
+        "ticker": "XLC",
+        "val": 1.66
       }
     },
     "quad_counts": {
