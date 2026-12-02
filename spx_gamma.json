@@ -1,8 +1,8 @@
 {
-  "gamma_throttle": 4.22,
-  "rv_10day": 36.27,
-  "vix": 21.96,
-  "dist_to_flip_pct": 1.7,
+  "gamma_throttle": 4.04,
+  "rv_10day": 35.38,
+  "vix": 19.26,
+  "dist_to_flip_pct": 1.44,
   "regime": "WEAK POSITIVE GAMMA",
   "regime_description": "Mild positive gamma. Some suppression but fragile.",
   "risk_level": "MODERATE",
@@ -10,17 +10,15 @@
   "vol_signal": "CAUTION - REDUCE EXPOSURE",
   "dir_signal": "NO CLEAR DIRECTION",
   "key_levels": {
-    "gamma_flip": 7220.0,
-    "put_wall": 7003.0,
-    "call_wall": 7565.0,
-    "danger_zone": 6859.0
+    "gamma_flip": 7298.0,
+    "put_wall": 7079.0,
+    "call_wall": 7626.0,
+    "danger_zone": 6933.0
   },
-  "spx_gamma": 1.81,
-  "spx_spot": 7344.73,
-  "spx_flip": 7219.65,
-  "timestamp": "2026-11-30 20:00:10",
+  "spx_gamma": 2.59,
+  "spx_spot": 7404.2,
+  "spx_flip": 7297.75,
+  "timestamp": "2026-12-01 21:28:13",
   "symbol": "_SPX",
-  "data_source": "yfinance (ETF proxy scaled to index)",
-  "stale": true,
-  "last_error": "Option chain empty after filtering"
+  "data_source": "yfinance (ETF proxy scaled to index)"
 }
