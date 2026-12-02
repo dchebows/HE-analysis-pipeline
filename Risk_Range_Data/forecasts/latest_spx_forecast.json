@@ -1,27 +1,25 @@
 {
   "ticker": "^GSPC",
-  "forecast_date": "2026-12-01",
-  "based_on_date": "2026-11-30",
-  "based_on_close": 7344.72998046875,
-  "vix": 21.959999084472656,
-  "regime": "chop",
-  "forecast_high": 7410.165064385822,
-  "forecast_low": 7074.568382467108,
-  "high_pct": 0.8909120429352512,
-  "low_pct": -3.6783053797765373,
-  "range_width": 335.59668191871424,
-  "floor_active": true,
+  "forecast_date": "2026-12-03",
+  "based_on_date": "2026-12-02",
+  "based_on_close": 7418.7900390625,
+  "vix": 18.68000030517578,
+  "regime": "investible",
+  "forecast_high": 7503.632612426647,
+  "forecast_low": 7221.742686607082,
+  "high_pct": 1.1436173947156003,
+  "low_pct": -2.656057812903392,
+  "range_width": 281.8899258195652,
+  "floor_active": false,
   "reference_levels": {
-    "trr_50": 7385.5114526415255,
-    "llr_90": 7106.425588468414,
-    "llr_80": 7195.486360744873
+    "trr_50": 7483.864025015236,
+    "llr_90": 7242.634725480727,
+    "llr_80": 7287.94946373476
   },
   "risks": [
-    "Range persistence detected (1.00x median) \u2014 floor applied",
-    "High VIX velocity (22.4%) \u2014 elevated tail risk",
-    "Predicted range (4.57%) above 90th percentile for regime"
+    "Predicted range (3.80%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-01 06:02:02 EST",
+  "timestamp": "2026-12-02 12:41:17 EST",
   "model_version": "v4",
   "status": "success"
 }

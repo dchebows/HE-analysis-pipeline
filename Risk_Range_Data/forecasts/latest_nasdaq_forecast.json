@@ -1,29 +1,28 @@
 {
   "ticker": "^IXIC",
-  "forecast_date": "2026-12-01",
-  "based_on_date": "2026-11-30",
-  "based_on_close": 24479.2109375,
-  "vix": 30.459999084472656,
-  "regime": "get_out",
-  "forecast_high": 25008.464512244962,
-  "forecast_low": 23228.846324815844,
-  "high_pct": 2.162053246308654,
-  "low_pct": -5.107863222701787,
-  "range_width": 1779.6181874291178,
-  "floor_active": true,
+  "forecast_date": "2026-12-02",
+  "based_on_date": "2026-12-01",
+  "based_on_close": 24800.05078125,
+  "vix": 27.260000228881836,
+  "regime": "chop",
+  "forecast_high": 25321.966014066697,
+  "forecast_low": 23500.859969158533,
+  "high_pct": 2.1044925972945543,
+  "low_pct": -5.238661902554312,
+  "range_width": 1821.1060449081633,
+  "floor_active": false,
   "reference_levels": {
-    "trr_50": 24707.94294177364,
-    "llr_95": 23153.651423635893,
-    "llr_90": 23418.782413019682,
-    "llr_80": 23747.323904598394
+    "trr_50": 25008.10486439116,
+    "llr_95": 23628.21981824863,
+    "llr_90": 23775.324221692885,
+    "llr_80": 24145.417380917203
   },
   "risks": [
-    "Range persistence detected (1.00x median) \u2014 floor applied",
-    "High VXN velocity (20.9%) \u2014 elevated tail risk",
-    "Get_out regime active \u2014 model reliability reduced",
-    "Predicted range (7.27%) above 90th percentile for regime"
+    "High VXN velocity (18.2%) \u2014 elevated tail risk",
+    "VXN at 27.3, approaching get_out threshold (30)",
+    "Predicted range (7.34%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-01 06:02:32 EST",
+  "timestamp": "2026-12-02 12:42:06 EST",
   "model_version": "v5",
   "status": "success"
 }
