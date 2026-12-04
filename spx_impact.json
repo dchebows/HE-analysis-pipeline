@@ -1,131 +1,131 @@
 {
   "trading_date": "2026-12-03",
-  "generated": "2026-12-03 16:33:21",
-  "n_stocks": 501,
+  "generated": "2026-12-04 06:03:06",
+  "n_stocks": 500,
   "n_total": 503,
-  "spx_est_move": 0.0985,
+  "spx_est_move": 0.0852,
   "top_positive": [
     {
       "ticker": "AMD",
       "ret": 7.1393,
-      "impact": 0.0815,
-      "weight": 1.1417
+      "impact": 0.0816,
+      "weight": 1.1436
     },
     {
       "ticker": "PANW",
       "ret": 14.1703,
-      "impact": 0.0756,
-      "weight": 0.5334
+      "impact": 0.0757,
+      "weight": 0.5343
     },
     {
       "ticker": "MU",
       "ret": 5.7803,
-      "impact": 0.0702,
-      "weight": 1.215
+      "impact": 0.0703,
+      "weight": 1.217
     },
     {
       "ticker": "CRWD",
       "ret": 13.5298,
-      "impact": 0.0533,
-      "weight": 0.3938
+      "impact": 0.0534,
+      "weight": 0.3944
     },
     {
       "ticker": "CSCO",
       "ret": 7.5118,
-      "impact": 0.0454,
-      "weight": 0.6048
+      "impact": 0.0455,
+      "weight": 0.6058
     },
     {
       "ticker": "IBM",
       "ret": 8.7113,
-      "impact": 0.0318,
-      "weight": 0.3652
+      "impact": 0.0319,
+      "weight": 0.3657
     },
     {
       "ticker": "AVGO",
       "ret": 1.093,
       "impact": 0.0253,
-      "weight": 2.3104
+      "weight": 2.3141
     },
     {
       "ticker": "LRCX",
       "ret": 5.9414,
-      "impact": 0.022,
-      "weight": 0.3706
+      "impact": 0.0221,
+      "weight": 0.3712
     },
     {
       "ticker": "INTC",
       "ret": 4.2314,
-      "impact": 0.0199,
-      "weight": 0.4714
+      "impact": 0.02,
+      "weight": 0.4722
     },
     {
-      "ticker": "SNDK",
-      "ret": 12.2682,
-      "impact": 0.0199,
-      "weight": 0.1619
+      "ticker": "FTNT",
+      "ret": 11.3231,
+      "impact": 0.0193,
+      "weight": 0.1704
     }
   ],
   "top_negative": [
     {
       "ticker": "MSFT",
       "ret": -1.9789,
-      "impact": -0.0966,
-      "weight": 4.8793
+      "impact": -0.0967,
+      "weight": 4.8873
     },
     {
       "ticker": "AAPL",
       "ret": -1.1683,
-      "impact": -0.0828,
-      "weight": 7.09
+      "impact": -0.083,
+      "weight": 7.1015
     },
     {
       "ticker": "META",
       "ret": -2.9073,
-      "impact": -0.0656,
-      "weight": 2.2563
+      "impact": -0.0657,
+      "weight": 2.26
     },
     {
       "ticker": "AMZN",
       "ret": -1.4059,
-      "impact": -0.0553,
-      "weight": 3.936
+      "impact": -0.0554,
+      "weight": 3.9424
     },
     {
       "ticker": "NVDA",
       "ret": -0.758,
       "impact": -0.0388,
-      "weight": 5.1142
+      "weight": 5.1225
     },
     {
       "ticker": "LLY",
       "ret": -1.3895,
-      "impact": -0.0242,
-      "weight": 1.7428
+      "impact": -0.0243,
+      "weight": 1.7456
     },
     {
       "ticker": "JPM",
       "ret": -1.2888,
-      "impact": -0.0154,
-      "weight": 1.1987
+      "impact": -0.0155,
+      "weight": 1.2007
     },
     {
       "ticker": "GOOG",
       "ret": -0.26,
-      "impact": -0.0129,
-      "weight": 4.9759
+      "impact": -0.013,
+      "weight": 4.9839
     },
     {
       "ticker": "JNJ",
       "ret": -1.1774,
-      "impact": -0.0105,
-      "weight": 0.8952
+      "impact": -0.0106,
+      "weight": 0.8967
     },
     {
       "ticker": "CRM",
       "ret": -4.9332,
-      "impact": -0.0104,
-      "weight": 0.2117
+      "impact": -0.0105,
+      "weight": 0.2121
     }
   ]
 }
