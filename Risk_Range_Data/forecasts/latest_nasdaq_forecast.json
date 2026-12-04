@@ -1,27 +1,27 @@
 {
   "ticker": "^IXIC",
-  "forecast_date": "2026-12-03",
-  "based_on_date": "2026-12-02",
-  "based_on_close": 24689.009765625,
+  "forecast_date": "2026-12-04",
+  "based_on_date": "2026-12-03",
+  "based_on_close": 24773.01953125,
   "vix": 26.459999084472656,
   "regime": "chop",
-  "forecast_high": 25083.59185502302,
-  "forecast_low": 23896.06363611868,
-  "high_pct": 1.5982094589609843,
-  "low_pct": -3.2117372751431854,
-  "range_width": 1187.5282189043392,
+  "forecast_high": 25240.08903505352,
+  "forecast_low": 24187.5809497107,
+  "high_pct": 1.885395937359727,
+  "low_pct": -2.3632104306089796,
+  "range_width": 1052.508085342819,
   "floor_active": false,
   "reference_levels": {
-    "trr_50": 24874.17251892419,
-    "llr_95": 24019.45508631958,
-    "llr_90": 24203.843673637126,
-    "llr_80": 24420.890711913264
+    "trr_50": 24936.896323262412,
+    "llr_95": 24174.13419451291,
+    "llr_90": 24317.194203554183,
+    "llr_80": 24426.86188513373
   },
   "risks": [
     "VXN at 26.5, approaching get_out threshold (30)",
-    "Predicted range (4.81%) above 90th percentile for regime"
+    "Predicted range (4.25%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-03 16:41:12 EST",
+  "timestamp": "2026-12-04 06:10:11 EST",
   "model_version": "v5",
   "status": "success"
 }
