@@ -20,5 +20,7 @@
   "spx_flip": 7395.09,
   "timestamp": "2026-12-03 15:59:45",
   "symbol": "_SPX",
-  "data_source": "yfinance (ETF proxy scaled to index)"
+  "data_source": "yfinance (ETF proxy scaled to index)",
+  "stale": true,
+  "last_error": "Option chain empty after filtering"
 }
