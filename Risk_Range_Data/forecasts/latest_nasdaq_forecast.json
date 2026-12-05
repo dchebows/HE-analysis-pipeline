@@ -1,27 +1,26 @@
 {
   "ticker": "^IXIC",
-  "forecast_date": "2026-12-04",
-  "based_on_date": "2026-12-03",
-  "based_on_close": 24773.01953125,
-  "vix": 26.459999084472656,
-  "regime": "chop",
-  "forecast_high": 25240.08903505352,
-  "forecast_low": 24187.5809497107,
-  "high_pct": 1.885395937359727,
-  "low_pct": -2.3632104306089796,
-  "range_width": 1052.508085342819,
+  "forecast_date": "2026-12-07",
+  "based_on_date": "2026-12-04",
+  "based_on_close": 24186.779296875,
+  "vix": 30.329999923706055,
+  "regime": "get_out",
+  "forecast_high": 24651.715326397487,
+  "forecast_low": 23638.882151111186,
+  "high_pct": 1.9222734197709324,
+  "low_pct": -2.265275335086075,
+  "range_width": 1012.8331752863014,
   "floor_active": false,
   "reference_levels": {
-    "trr_50": 24936.896323262412,
-    "llr_95": 24174.13419451291,
-    "llr_90": 24317.194203554183,
-    "llr_80": 24426.86188513373
+    "trr_50": 24369.37791052953,
+    "llr_95": 23644.586268905114,
+    "llr_90": 23715.185277664907,
+    "llr_80": 23885.079856691256
   },
   "risks": [
-    "VXN at 26.5, approaching get_out threshold (30)",
-    "Predicted range (4.25%) above 90th percentile for regime"
+    "Get_out regime active \u2014 model reliability reduced"
   ],
-  "timestamp": "2026-12-04 06:10:11 EST",
+  "timestamp": "2026-12-04 22:44:49 EST",
   "model_version": "v5",
   "status": "success"
 }
