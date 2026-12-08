@@ -1,8 +1,8 @@
 {
-  "gamma_throttle": -5.78,
-  "rv_10day": 34.03,
-  "vix": 21.67,
-  "dist_to_flip_pct": -1.24,
+  "gamma_throttle": -7.51,
+  "rv_10day": 27.26,
+  "vix": 23.26,
+  "dist_to_flip_pct": -1.75,
   "regime": "TRANSITION ZONE",
   "regime_description": "Gamma near neutral. Regime could flip. Elevated uncertainty.",
   "risk_level": "ELEVATED",
@@ -10,15 +10,15 @@
   "vol_signal": "CAUTION - REDUCE EXPOSURE",
   "dir_signal": "NO CLEAR DIRECTION",
   "key_levels": {
-    "gamma_flip": 7387.0,
-    "put_wall": 7166.0,
-    "call_wall": 7516.0,
-    "danger_zone": 7018.0
+    "gamma_flip": 7349.0,
+    "put_wall": 7128.0,
+    "call_wall": 7439.0,
+    "danger_zone": 6981.0
   },
-  "spx_gamma": -2.76,
-  "spx_spot": 7297.07,
-  "spx_flip": 7387.32,
-  "timestamp": "2026-12-04 21:53:45",
+  "spx_gamma": -3.03,
+  "spx_spot": 7222.54,
+  "spx_flip": 7348.72,
+  "timestamp": "2026-12-07 20:00:02",
   "symbol": "_SPX",
   "data_source": "yfinance (ETF proxy scaled to index)"
 }
