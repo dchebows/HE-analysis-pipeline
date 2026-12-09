@@ -1,131 +1,131 @@
 {
   "trading_date": "2026-12-08",
-  "generated": "2026-12-08 21:21:50",
-  "n_stocks": 431,
+  "generated": "2026-12-09 01:44:38",
+  "n_stocks": 503,
   "n_total": 503,
-  "spx_est_move": 0.3873,
+  "spx_est_move": 0.4188,
   "top_positive": [
     {
       "ticker": "MSFT",
       "ret": 3.9928,
-      "impact": 0.2378,
-      "weight": 5.9556
+      "impact": 0.2029,
+      "weight": 5.0814
     },
     {
       "ticker": "AAPL",
       "ret": 1.3135,
-      "impact": 0.1136,
-      "weight": 8.6525
+      "impact": 0.097,
+      "weight": 7.3825
     },
     {
       "ticker": "AMZN",
       "ret": 1.6336,
-      "impact": 0.0771,
-      "weight": 4.7176
+      "impact": 0.0658,
+      "weight": 4.0251
     },
     {
       "ticker": "CSCO",
       "ret": 5.7574,
-      "impact": 0.0447,
-      "weight": 0.7758
+      "impact": 0.0381,
+      "weight": 0.6619
+    },
+    {
+      "ticker": "META",
+      "ret": 1.5401,
+      "impact": 0.0373,
+      "weight": 2.423
     },
     {
       "ticker": "IBM",
       "ret": 6.7555,
-      "impact": 0.0307,
-      "weight": 0.4549
+      "impact": 0.0262,
+      "weight": 0.3881
+    },
+    {
+      "ticker": "PLTR",
+      "ret": 3.8635,
+      "impact": 0.0246,
+      "weight": 0.6376
+    },
+    {
+      "ticker": "APP",
+      "ret": 11.3973,
+      "impact": 0.0235,
+      "weight": 0.206
+    },
+    {
+      "ticker": "PANW",
+      "ret": 3.5088,
+      "impact": 0.0195,
+      "weight": 0.555
     },
     {
       "ticker": "FTNT",
       "ret": 9.6027,
-      "impact": 0.0219,
-      "weight": 0.228
-    },
-    {
-      "ticker": "AVGO",
-      "ret": 0.5867,
-      "impact": 0.0147,
-      "weight": 2.505
-    },
-    {
-      "ticker": "CMCSA",
-      "ret": 8.5453,
-      "impact": 0.0139,
-      "weight": 0.1631
-    },
-    {
-      "ticker": "ORCL",
-      "ret": 2.5105,
-      "impact": 0.0128,
-      "weight": 0.5095
-    },
-    {
-      "ticker": "V",
-      "ret": 0.9018,
-      "impact": 0.0124,
-      "weight": 1.3727
+      "impact": 0.0187,
+      "weight": 0.1946
     }
   ],
   "top_negative": [
     {
+      "ticker": "GOOG",
+      "ret": -1.3804,
+      "impact": -0.0682,
+      "weight": 4.9403
+    },
+    {
       "ticker": "GOOGL",
       "ret": -1.1121,
-      "impact": -0.0654,
-      "weight": 5.883
+      "impact": -0.0558,
+      "weight": 5.0195
     },
     {
       "ticker": "NVDA",
       "ret": -0.7718,
-      "impact": -0.0407,
-      "weight": 5.2733
+      "impact": -0.0347,
+      "weight": 4.4993
     },
     {
       "ticker": "AMD",
       "ret": -2.2697,
-      "impact": -0.0265,
-      "weight": 1.1661
+      "impact": -0.0226,
+      "weight": 0.9949
     },
     {
       "ticker": "MU",
       "ret": -1.9126,
-      "impact": -0.0243,
-      "weight": 1.2695
+      "impact": -0.0207,
+      "weight": 1.0832
     },
     {
       "ticker": "TSLA",
       "ret": -0.929,
-      "impact": -0.0225,
-      "weight": 2.4243
+      "impact": -0.0192,
+      "weight": 2.0684
     },
     {
       "ticker": "JPM",
       "ret": -1.0325,
-      "impact": -0.0144,
-      "weight": 1.3913
+      "impact": -0.0123,
+      "weight": 1.1871
     },
     {
       "ticker": "BMY",
       "ret": -4.0346,
-      "impact": -0.0086,
-      "weight": 0.2134
+      "impact": -0.0073,
+      "weight": 0.1821
     },
     {
       "ticker": "COST",
       "ret": -0.9911,
-      "impact": -0.008,
-      "weight": 0.8092
+      "impact": -0.0068,
+      "weight": 0.6904
     },
     {
       "ticker": "LLY",
       "ret": -0.3108,
-      "impact": -0.0066,
-      "weight": 2.1333
-    },
-    {
-      "ticker": "HD",
-      "ret": -1.0704,
-      "impact": -0.0063,
-      "weight": 0.5847
+      "impact": -0.0057,
+      "weight": 1.8201
     }
   ]
 }
