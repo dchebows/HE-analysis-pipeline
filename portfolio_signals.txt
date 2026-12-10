@@ -1,17 +1,17 @@
 ================================================================================
   MULTI-ASSET DAILY ACTION SIGNALS
-  Generated: 2026-12-10 10:22:02
+  Generated: 2026-12-10 15:53:50
 ================================================================================
 
 SUMMARY TABLE:
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ASSET    │ ACTION       │     ΔDay │ TGT% │ DNGR │  SHRP │   CAGR │  MaxDD │ TREND  
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-SPX      │ 🟡 LIGHT BUY  │      +2% │  44% │   60 │  0.94 │   9.1% │  -9.8% │ BEARISH
-GOLD     │ 🔴 SELL       │     -13% │  31% │   68 │  0.99 │  12.5% │  -8.7% │ BEARISH
-COMPQ    │ 🟢 BUY        │     +10% │  47% │   58 │  1.00 │  11.4% │ -11.6% │ BEARISH
-RUT      │ 🟢 BUY        │     +10% │ 100% │   24 │  0.83 │   7.9% │  -8.4% │ BULLISH
-USD      │ ⏸️ HOLD      │        — │ 100% │   11 │ -0.22 │   1.1% │  -7.6% │ NEUTRAL
+SPX      │ 🔴 SELL       │     -10% │  34% │   66 │  0.94 │   9.1% │  -9.8% │ BEARISH
+GOLD     │ ⏸️ HOLD      │        — │  31% │   68 │  0.99 │  12.4% │  -8.7% │ BEARISH
+COMPQ    │ 🔴 SELL       │     -10% │  37% │   64 │  1.00 │  11.4% │ -11.6% │ BEARISH
+RUT      │ 🔴 SELL       │     -40% │  60% │   51 │  0.83 │   7.9% │  -8.4% │ BEARISH
+USD      │ ⏸️ HOLD      │        — │ 100% │   17 │ -0.20 │   1.1% │  -7.6% │ NEUTRAL
 
 Legend: ΔDay = Position % change to reach target | TGT% = Target Position
         DNGR = Danger Score | SHRP = Sharpe | CAGR = Annual Return | MaxDD = Max Drawdown
@@ -23,33 +23,33 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
 
 ================================================================================
   S&P 500 (SPX)
-  Data from: 2026-12-09 00:00:00
+  Data from: 2026-12-10 00:00:00
 ================================================================================
 
-  ACTION:   LIGHT BUY
-  TARGET:   44%  (was 42%, change: +1.8pp)
-  ΔDay:     +2% from previous backtest day
+  ACTION:   SELL
+  TARGET:   34%  (was 44%, change: -10.1pp)
+  ΔDay:     -10% from previous backtest day
 
   On $100,000 portfolio:
-    Invested:  $    43,750  (44%)
-    Cash:      $    56,250  (56%)
-    → BUY  $     1,750 of ^GSPC
+    Invested:  $    33,667  (34%)
+    Cash:      $    66,333  (66%)
+    → SELL $    10,083 of ^GSPC
 
-  ZONE: RISK  |  Danger: 60/100
+  ZONE: DANGER  |  Danger: 66/100
 
   SIGNAL BREAKDOWN:
   ────────────────────────────────────────────────────
   Signal                          Value   Points
   ────────────────────────────────────────────────────
-  V5B Score                      -0.871       20
-  Score Velocity                 -0.160        5
+  V5B Score                      -0.857       20
+  Score Velocity                 -0.190        5
   TREND                         BEARISH       15
   TRADE                         BEARISH       15
-  ^VIX Level                       20.7        1
-  ^VIX Accel                      12.8%        0
-  Mkt Drawdown                    -7.2%        4
+  ^VIX Level                       23.1        4
+  ^VIX Accel                      25.3%        3
+  Mkt Drawdown                    -8.4%        4
   ────────────────────────────────────────────────────
-  TOTAL DANGER                                60
+  TOTAL DANGER                                66
 
   BACKTEST CONTEXT:
   ────────────────────────────────────────────────────
@@ -63,17 +63,17 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
 
 ================================================================================
   GOLD FUTURES (GOLD)
-  Data from: 2026-12-09 00:00:00
+  Data from: 2026-12-10 00:00:00
 ================================================================================
 
-  ACTION:   SELL
-  TARGET:   31%  (was 44%, change: -12.8pp)
-  ΔDay:     -13% from previous backtest day
+  ACTION:   HOLD
+  TARGET:   31%  (was 31%, change: +0.0pp)
+  ΔDay:     — from previous backtest day
 
   On $100,000 portfolio:
     Invested:  $    31,000  (31%)
     Cash:      $    69,000  (69%)
-    → SELL $    12,750 of GC=F
+    → No trade needed
 
   ZONE: DANGER  |  Danger: 68/100
 
@@ -81,13 +81,13 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
   ────────────────────────────────────────────────────
   Signal                          Value   Points
   ────────────────────────────────────────────────────
-  V5B Score                      -1.206       20
-  Score Velocity                  0.049        0
+  V5B Score                      -1.202       20
+  Score Velocity                  0.045        0
   TREND                         BEARISH       15
   TRADE                         BEARISH       15
-  ^GVZ Level                       29.9        8
-  ^GVZ Accel                       5.9%        0
-  Mkt Drawdown                   -27.7%       10
+  ^GVZ Level                       29.6        8
+  ^GVZ Accel                       1.3%        0
+  Mkt Drawdown                   -29.1%       10
   ────────────────────────────────────────────────────
   TOTAL DANGER                                68
 
@@ -96,40 +96,40 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
   Metric                         D1
   ────────────────────────────────────────────────────
   Sharpe                       0.99
-  CAGR                        12.5%
+  CAGR                        12.4%
   Max Drawdown                -8.7%
   Avg Exposure                  50%
 
 
 ================================================================================
   NASDAQ COMPOSITE (COMPQ)
-  Data from: 2026-12-09 00:00:00
+  Data from: 2026-12-10 00:00:00
 ================================================================================
 
-  ACTION:   BUY
-  TARGET:   47%  (was 37%, change: +10.5pp)
-  ΔDay:     +10% from previous backtest day
+  ACTION:   SELL
+  TARGET:   37%  (was 47%, change: -10.5pp)
+  ΔDay:     -10% from previous backtest day
 
   On $100,000 portfolio:
-    Invested:  $    47,250  (47%)
-    Cash:      $    52,750  (53%)
-    → BUY  $    10,500 of ^IXIC
+    Invested:  $    36,750  (37%)
+    Cash:      $    63,250  (63%)
+    → SELL $    10,500 of ^IXIC
 
-  ZONE: RISK  |  Danger: 58/100
+  ZONE: RISK  |  Danger: 64/100
 
   SIGNAL BREAKDOWN:
   ────────────────────────────────────────────────────
   Signal                          Value   Points
   ────────────────────────────────────────────────────
-  V5B Score                      -0.880       20
-  Score Velocity                  0.083        0
+  V5B Score                      -0.868       20
+  Score Velocity                  0.135        0
   TREND                         BEARISH       15
   TRADE                         BEARISH       15
-  ^VIX Level                       20.7        1
-  ^VIX Accel                      12.8%        0
-  Mkt Drawdown                   -12.8%        7
+  ^VIX Level                       23.1        4
+  ^VIX Accel                      25.3%        3
+  Mkt Drawdown                   -13.9%        7
   ────────────────────────────────────────────────────
-  TOTAL DANGER                                58
+  TOTAL DANGER                                64
 
   BACKTEST CONTEXT:
   ────────────────────────────────────────────────────
@@ -143,33 +143,33 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
 
 ================================================================================
   RUSSELL 2000 (RUT)
-  Data from: 2026-12-09 00:00:00
+  Data from: 2026-12-10 00:00:00
 ================================================================================
 
-  ACTION:   BUY
-  TARGET:   100%  (was 90%, change: +10.5pp)
-  ΔDay:     +10% from previous backtest day
+  ACTION:   SELL
+  TARGET:   60%  (was 100%, change: -40.0pp)
+  ΔDay:     -40% from previous backtest day
 
   On $100,000 portfolio:
-    Invested:  $   100,000  (100%)
-    Cash:      $         0  (0%)
-    → BUY  $    10,500 of ^RUT
+    Invested:  $    60,000  (60%)
+    Cash:      $    40,000  (40%)
+    → SELL $    40,000 of ^RUT
 
-  ZONE: SAFE  |  Danger: 24/100
+  ZONE: RISK  |  Danger: 51/100
 
   SIGNAL BREAKDOWN:
   ────────────────────────────────────────────────────
   Signal                          Value   Points
   ────────────────────────────────────────────────────
-  V5B Score                      -0.042        5
-  Score Velocity                  0.040        0
-  TREND                         BULLISH        0
+  V5B Score                      -0.074       10
+  Score Velocity                 -0.012        0
+  TREND                         BEARISH       15
   TRADE                         BEARISH       15
-  ^VIX Level                       20.7        0
-  ^VIX Accel                      12.8%        0
-  Mkt Drawdown                   -10.9%        4
+  ^VIX Level                       23.1        1
+  ^VIX Accel                      25.3%        3
+  Mkt Drawdown                   -12.6%        7
   ────────────────────────────────────────────────────
-  TOTAL DANGER                                24
+  TOTAL DANGER                                51
 
   BACKTEST CONTEXT:
   ────────────────────────────────────────────────────
@@ -183,7 +183,7 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
 
 ================================================================================
   US DOLLAR INDEX (USD)
-  Data from: 2026-12-09 00:00:00
+  Data from: 2026-12-10 00:00:00
 ================================================================================
 
   ACTION:   HOLD
@@ -195,27 +195,27 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
     Cash:      $         0  (0%)
     → No trade needed
 
-  ZONE: SAFE  |  Danger: 11/100
+  ZONE: SAFE  |  Danger: 17/100
 
   SIGNAL BREAKDOWN:
   ────────────────────────────────────────────────────
   Signal                          Value   Points
   ────────────────────────────────────────────────────
-  V5B Score                       0.044        5
-  Score Velocity                 -0.015        0
+  V5B Score                       0.046        5
+  Score Velocity                  0.034        0
   TREND                         NEUTRAL        5
   TRADE                         BULLISH        0
-  ^VIX Level                       20.7        1
-  ^VIX Accel                      12.8%        0
-  Mkt Drawdown                    -0.4%        0
+  ^VIX Level                       23.1        4
+  ^VIX Accel                      25.3%        3
+  Mkt Drawdown                     0.0%        0
   ────────────────────────────────────────────────────
-  TOTAL DANGER                                11
+  TOTAL DANGER                                17
 
   BACKTEST CONTEXT:
   ────────────────────────────────────────────────────
   Metric                         D1
   ────────────────────────────────────────────────────
-  Sharpe                      -0.22
+  Sharpe                      -0.20
   CAGR                         1.1%
   Max Drawdown                -7.6%
   Avg Exposure                  49%
