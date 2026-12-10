@@ -1,24 +1,24 @@
 {
-  "gamma_throttle": -0.14,
-  "rv_10day": 14.06,
-  "vix": 21.61,
-  "dist_to_flip_pct": -0.02,
-  "regime": "TRANSITION ZONE",
-  "regime_description": "Gamma near neutral. Regime could flip. Elevated uncertainty.",
-  "risk_level": "ELEVATED",
-  "position_size": "25-50% of normal",
-  "vol_signal": "CAUTION - REDUCE EXPOSURE",
-  "dir_signal": "NO CLEAR DIRECTION",
+  "gamma_throttle": -88.32,
+  "rv_10day": 19.15,
+  "vix": 25.94,
+  "dist_to_flip_pct": -4.77,
+  "regime": "DEEP NEGATIVE GAMMA",
+  "regime_description": "Extreme negative gamma. Crash/melt-up dynamics possible.",
+  "risk_level": "EXTREME",
+  "position_size": "Flat or fully hedged",
+  "vol_signal": "BUY VOLATILITY / TREND FOLLOW",
+  "dir_signal": "FOLLOW THE TREND",
   "key_levels": {
-    "gamma_flip": 7259.0,
-    "put_wall": 7041.0,
-    "call_wall": 7476.0,
-    "danger_zone": 6896.0
+    "gamma_flip": 7404.0,
+    "put_wall": 7182.0,
+    "call_wall": 7279.0,
+    "danger_zone": 7033.0
   },
-  "spx_gamma": -0.12,
-  "spx_spot": 7258.07,
-  "spx_flip": 7259.26,
-  "timestamp": "2026-12-10 04:32:06",
+  "spx_gamma": -98.69,
+  "spx_spot": 7066.76,
+  "spx_flip": 7403.62,
+  "timestamp": "2026-12-10 19:27:31",
   "symbol": "_SPX",
-  "data_source": "yfinance (ETF proxy scaled to index)"
+  "data_source": "CBOE delayed quotes"
 }
