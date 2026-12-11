@@ -1,9 +1,12 @@
-# Test run - validating new requirements
 #!/usr/bin/env python3
 """
 Automated Daily Stock Analysis Script
 Runs via GitHub Actions at 7pm EST/EDT (Mon-Fri only)
-Outputs: output.csv, spx_gamma.json
+Outputs: output.csv, spx_gamma.json, throttle_history.csv
+
+Options data source:
+  1. CBOE delayed quotes (primary, true index options)
+  2. Yahoo Finance ETF proxy scaled to index (automatic fallback)
 """
 
 import yfinance as yf
@@ -17,12 +20,14 @@ from scipy.stats import norm
 import warnings
 warnings.filterwarnings('ignore')
 
- ############################ BLOCK A ################################
+# ############################ BLOCK A ################################
 # ============================================================
-# OPTIONS CHAIN FUNCTIONS FOR SPX GAMMA (yfinance / ETF proxy)
+# OPTIONS CHAIN FUNCTIONS FOR SPX GAMMA
+#   Primary:  CBOE delayed quotes
+#   Fallback: yfinance ETF proxy scaled to index
 # ============================================================
 
-# ETF proxy and (optional) index ticker used to compute the ETF->index scale
+# ETF proxy and index ticker used to compute the ETF->index scale (fallback only)
 SYMBOL_MAP = {
     "_SPX": ("SPY", "^GSPC"),
     "_NDX": ("QQQ", "^NDX"),
@@ -30,8 +35,22 @@ SYMBOL_MAP = {
     "_DIA": ("DIA", "^DJI"),
 }
 FALLBACK_SCALE = {"_SPX": 10.0, "_NDX": 40.0, "_RUT": 10.0, "_DIA": 100.0}
-MAX_EXPIRIES = 5          # nearest N expiries pulled from Yahoo
+MAX_EXPIRIES = 5          # nearest N expiries pulled from Yahoo (fallback)
 GAMMA_RANGE = (0.8, 1.2)  # strike range around spot used for the gamma profile
+
+CBOE_URL = 'https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json'
+CBOE_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                  '(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'en-US,en;q=0.9',
+    'Referer': 'https://www.cboe.com/',
+    'Origin': 'https://www.cboe.com',
+    'Connection': 'keep-alive',
+    'Sec-Fetch-Dest': 'empty',
+    'Sec-Fetch-Mode': 'cors',
+    'Sec-Fetch-Site': 'same-site',
+}
 
 
 def _last_price(tkr):
@@ -48,11 +67,69 @@ def _last_price(tkr):
     return float(hist['Close'].iloc[-1])
 
 
+def _finalize_options(options, snapshot_time):
+    """Shared cleanup: drop dead quotes, compute time to expiry (in years)."""
+    for c in ['strike_price', 'open_interest', 'iv']:
+        options[c] = pd.to_numeric(options[c], errors='coerce')
+    options = options.dropna(subset=['strike_price', 'open_interest', 'iv'])
+    options = options[(options['open_interest'] > 0) & (options['iv'] > 0.01)].copy()
+    if options.empty:
+        raise RuntimeError("Option chain empty after filtering")
+
+    options['days_to_expiration'] = np.busday_count(
+        np.array([snapshot_time.date()], dtype='datetime64[D]'),
+        options['expiration_date'].dt.date.values.astype('datetime64[D]')
+    ) / 262
+    # 0DTE options: set to 1 day so they aren't excluded
+    options.loc[options['days_to_expiration'] <= 0, 'days_to_expiration'] = 1 / 262
+    return options.reset_index(drop=True)
+
+
 def get_cboe_options_chain(symbol):
     """
-    Drop-in replacement for the old CBOE fetch (name kept so nothing else breaks).
-    Pulls the option chain from Yahoo Finance for a liquid ETF proxy and scales
-    spot / strikes / open interest up to index terms.
+    Fetch the full index option chain from CBOE delayed quotes.
+    Returns: quote, options, snapshot_time
+    """
+    print(f"   Fetching options for {symbol} from CBOE...")
+    with requests.Session() as s:
+        s.headers.update(CBOE_HEADERS)
+        response = s.get(CBOE_URL.format(symbol=symbol), timeout=30)
+
+        if response.status_code != 200:
+            raise RuntimeError(f"CBOE HTTP {response.status_code}: {response.text[:200]}")
+        try:
+            data = response.json()
+        except Exception as e:
+            raise ValueError(f"CBOE response not JSON. Starts with: {response.text[:200]}") from e
+
+    quote = data['data']
+    options = pd.DataFrame(quote['options'])
+    quote.pop('options')
+
+    if options.empty:
+        raise RuntimeError("CBOE returned no options")
+
+    options[['symbol', 'expiration_date', 'put_call', 'strike_price']] = \
+        options.option.str.extract(r'([A-Z]+)(\d{6})([CP])(\d+)')
+    options['expiration_date'] = pd.to_datetime(options.expiration_date, format='%y%m%d')
+    options['strike_price'] = pd.to_numeric(options['strike_price'], errors='coerce') / 1000
+    if 'gamma' in options.columns:
+        options['gamma'] = pd.to_numeric(options['gamma'], errors='coerce')
+
+    snapshot_time = pd.to_datetime(data['timestamp'])
+    quote['current_price'] = float(quote['current_price'])
+    quote['symbol'] = quote.get('symbol', symbol)
+
+    options = _finalize_options(options, snapshot_time)
+    print(f"   Loaded {len(options)} CBOE contracts across "
+          f"{options['expiration_date'].nunique()} expiries")
+    return quote, options, snapshot_time
+
+
+def get_yahoo_options_chain(symbol):
+    """
+    Fallback: pull the option chain from Yahoo Finance for a liquid ETF proxy
+    and scale spot / strikes / open interest up to index terms.
     Returns: quote, options, snapshot_time
     """
     etf, index = SYMBOL_MAP.get(symbol, (symbol.replace("_", ""), None))
@@ -61,7 +138,6 @@ def get_cboe_options_chain(symbol):
     tkr = yf.Ticker(etf)
     etf_price = _last_price(tkr)
 
-    # Scale = index level / ETF price (more accurate than a hard-coded 10x)
     scale = 1.0
     if index is not None:
         try:
@@ -107,26 +183,13 @@ def get_cboe_options_chain(symbol):
         'impliedVolatility': 'iv',
     })
 
-    for c in ['strike_price', 'open_interest', 'iv']:
-        options[c] = pd.to_numeric(options[c], errors='coerce')
-
-    options = options.dropna(subset=['strike_price', 'open_interest', 'iv'])
-    # Drop dead quotes: zero OI and junk IVs (Yahoo returns ~1e-5 off-hours)
-    options = options[(options['open_interest'] > 0) & (options['iv'] > 0.01)].copy()
-    if options.empty:
-        raise RuntimeError("Option chain empty after filtering")
+    options = _finalize_options(options, snapshot_time)
 
     # Scale strikes to index level; one index contract ~ `scale` ETF contracts
     options['strike_price'] = options['strike_price'] * scale
     options['open_interest'] = options['open_interest'] / scale
 
-    options['days_to_expiration'] = np.busday_count(
-        np.array([snapshot_time.date()], dtype='datetime64[D]'),
-        options['expiration_date'].dt.date.values.astype('datetime64[D]')
-    ) / 262
-    options.loc[options['days_to_expiration'] <= 0, 'days_to_expiration'] = 1 / 262
-
-    # Black-Scholes gamma per contract (kept for compatibility with CBOE schema)
+    # Black-Scholes gamma per contract (kept for schema compatibility with CBOE)
     S = spot_price
     K = options['strike_price'].to_numpy()
     iv = options['iv'].to_numpy()
@@ -135,14 +198,27 @@ def get_cboe_options_chain(symbol):
     d1 = (np.log(S / K) + T * (r + 0.5 * iv ** 2)) / (iv * np.sqrt(T))
     options['gamma'] = norm.pdf(d1) / (S * iv * np.sqrt(T))
 
-    options = options.reset_index(drop=True)
-    print(f"   Loaded {len(options)} contracts across "
+    print(f"   Loaded {len(options)} Yahoo contracts across "
           f"{options['expiration_date'].nunique()} expiries")
     return quote, options, snapshot_time
 
 
+def get_options_chain(symbol):
+    """
+    Try CBOE first; fall back to Yahoo if CBOE fails.
+    Returns: quote, options, snapshot_time, data_source
+    """
+    try:
+        quote, options, snapshot_time = get_cboe_options_chain(symbol)
+        return quote, options, snapshot_time, 'CBOE delayed quotes'
+    except Exception as e:
+        print(f"   ⚠️  CBOE fetch failed ({e}) - falling back to Yahoo Finance")
+        quote, options, snapshot_time = get_yahoo_options_chain(symbol)
+        return quote, options, snapshot_time, 'yfinance (ETF proxy scaled to index)'
+
+
 def _calcGammaExCall(S, K, iv, T, r, q, OI):
-    """Calculate gamma exposure for calls"""
+    """Calculate gamma exposure (per 1% move) for a contract"""
     d1 = (np.log(S / K) + T * (r - q + 0.5 * iv ** 2)) / (iv * np.sqrt(T))
     gamma = np.exp(-q * T) * norm.pdf(d1) / (S * iv * np.sqrt(T))
     return OI * 100 * S * S * 0.01 * gamma
@@ -167,7 +243,7 @@ def calculate_spx_gamma_metrics(symbol='_SPX'):
     print(f"📊 Fetching options chain for {symbol}...")
 
     try:
-        quote, options, snapshot_time = get_cboe_options_chain(symbol)
+        quote, options, snapshot_time, data_source = get_options_chain(symbol)
 
         spotPrice, fromStrike, toStrike = _gamma_range(quote)
         levels = np.linspace(fromStrike, toStrike, 60)
@@ -207,10 +283,10 @@ def calculate_spx_gamma_metrics(symbol='_SPX'):
             'spx_flip': round(zeroGamma, 2),
             'timestamp': snapshot_time.strftime('%Y-%m-%d %H:%M:%S'),
             'symbol': symbol,
-            'data_source': 'yfinance (ETF proxy scaled to index)',
+            'data_source': data_source,
         }
 
-        print(f"✅ SPX Gamma Metrics:")
+        print(f"✅ SPX Gamma Metrics ({data_source}):")
         print(f"   Spot: ${result['spx_spot']:,.2f}")
         print(f"   Gamma: ${result['spx_gamma']:.2f} Bn")
         print(f"   Flip: ${result['spx_flip']:,.2f}")
@@ -228,50 +304,43 @@ def calculate_spx_gamma_metrics(symbol='_SPX'):
         }
 # ########################## END BLOCK A ##############################
 
+
 def calculate_gamma_throttle_metrics(quote, options, spot_price, gamma_flip, total_gex_bn):
     """
     Calculate gamma throttle and related metrics for dashboard
     Returns: dict with throttle, regime, signals, key levels
     """
     print("📊 Calculating gamma throttle metrics...")
-    
+
     try:
-        # Download historical data for context
         end_date = datetime.now()
         start_date = end_date - timedelta(days=365)
-        
+
         spx_hist = yf.download('^GSPC', start=start_date, end=end_date, progress=False)
         vix_hist = yf.download('^VIX', start=start_date, end=end_date, progress=False)
-        
-        # Handle multi-index columns from yfinance (flatten if needed)
+
         if isinstance(spx_hist.columns, pd.MultiIndex):
             spx_hist.columns = spx_hist.columns.get_level_values(0)
         if isinstance(vix_hist.columns, pd.MultiIndex):
             vix_hist.columns = vix_hist.columns.get_level_values(0)
-        
-        # Calculate 10-day realized volatility
+
         spx_hist['log_returns'] = np.log(spx_hist['Close'] / spx_hist['Close'].shift(1))
         spx_hist['RV_10'] = spx_hist['log_returns'].rolling(10).std() * np.sqrt(252) * 100
-        
-        # Extract scalar values properly
+
         current_rv_10 = float(spx_hist['RV_10'].iloc[-1])
         current_vix = float(vix_hist['Close'].iloc[-1])
-        
-        # Calculate throttle (calibrated formula)
+
         distance_from_flip_pct = (spot_price - gamma_flip) / spot_price * 100
-        dealer_fraction = 0.15  # Adjust for dealer-relevant OI
+        dealer_fraction = 0.15
         adjusted_gex = total_gex_bn * dealer_fraction
-        
+
         if distance_from_flip_pct >= 0:
-            # Positive gamma regime
             throttle = distance_from_flip_pct * 2 + adjusted_gex * 3
             throttle = min(throttle, 35)
         else:
-            # Negative gamma regime
             throttle = distance_from_flip_pct * 3 - abs(adjusted_gex) * 5
             throttle = max(throttle, -100)
-        
-        # Determine regime
+
         if throttle > 20:
             regime = "STRONG POSITIVE GAMMA"
             regime_desc = "Dealers aggressively long gamma. Market pinned. Vol crushed."
@@ -302,8 +371,7 @@ def calculate_gamma_throttle_metrics(quote, options, spot_price, gamma_flip, tot
             regime_desc = "Extreme negative gamma. Crash/melt-up dynamics possible."
             risk_level = "EXTREME"
             position_size = "Flat or fully hedged"
-        
-        # Volatility signal
+
         vix_rv_spread = current_vix - current_rv_10
         if throttle > 10 and vix_rv_spread > 5:
             vol_signal = "SELL VOLATILITY"
@@ -313,8 +381,7 @@ def calculate_gamma_throttle_metrics(quote, options, spot_price, gamma_flip, tot
             vol_signal = "CAUTION - REDUCE EXPOSURE"
         else:
             vol_signal = "BUY VOLATILITY / TREND FOLLOW"
-        
-        # Directional signal
+
         if throttle > 10:
             if distance_from_flip_pct > 3:
                 dir_signal = "BULLISH BIAS (strong support from gamma)"
@@ -324,15 +391,14 @@ def calculate_gamma_throttle_metrics(quote, options, spot_price, gamma_flip, tot
             dir_signal = "FOLLOW THE TREND"
         else:
             dir_signal = "NO CLEAR DIRECTION"
-        
-        # Key levels
+
         key_levels = {
             'gamma_flip': round(gamma_flip, 0),
             'put_wall': round(gamma_flip * 0.97, 0),
             'call_wall': round(spot_price * 1.03, 0),
             'danger_zone': round(gamma_flip * 0.95, 0)
         }
-        
+
         result = {
             'gamma_throttle': round(throttle, 2),
             'rv_10day': round(current_rv_10, 2),
@@ -346,10 +412,10 @@ def calculate_gamma_throttle_metrics(quote, options, spot_price, gamma_flip, tot
             'dir_signal': dir_signal,
             'key_levels': key_levels
         }
-        
+
         print(f"✅ Throttle: {throttle:.2f} | Regime: {regime}")
         return result
-        
+
     except Exception as e:
         print(f"❌ Error calculating throttle: {e}")
         return {
@@ -366,40 +432,35 @@ def calculate_gamma_throttle_metrics(quote, options, spot_price, gamma_flip, tot
             'key_levels': {}
         }
 
+
 # ============================================================
 # DYNAMIC DATE CALCULATION
 # ============================================================
-# Today's date (GitHub Actions runs in UTC, adjust if needed)
 today = datetime.now()
-end_date = (today + timedelta(days=1)).strftime('%Y-%m-%d')  # Yahoo Finance needs +1 day
-start_date = (today - timedelta(days=500)).strftime('%Y-%m-%d')  # 🔧 500 days = ~365 trading days
+end_date = (today + timedelta(days=1)).strftime('%Y-%m-%d')    # Yahoo Finance needs +1 day
+start_date = (today - timedelta(days=500)).strftime('%Y-%m-%d')  # ~365 trading days
 
 print(f"📅 Fetching data from {start_date} to {end_date}")
 
 # ============================================================
 # TICKER CONFIGURATION
 # ============================================================
-tickers = ['^TNX', '^GSPC', '^IXIC', '^RUT', '^VIX', '^NYICDX', 
-           'AAAU', 'AAPL', 'IBIT', 'QQQ', 'GLD', 'SLV', 'NVDA','SPYI','QQQI','ADX','OVL','GPIX','GPIQ','JAAA','CLOX','CLOZ','PFFA','PFN','UTG','UTF']
+tickers = ['^TNX', '^GSPC', '^IXIC', '^RUT', '^VIX', '^NYICDX',
+           'AAAU', 'AAPL', 'IBIT', 'QQQ', 'GLD', 'SLV', 'NVDA', 'SPYI', 'QQQI', 'ADX', 'OVL',
+           'GPIX', 'GPIQ', 'JAAA', 'CLOX', 'CLOZ', 'PFFA', 'PFN', 'UTG', 'UTF']
 
 # ============================================================
-# DOWNLOAD DATA - 🔧 FIXED DATA DOWNLOAD
+# DOWNLOAD DATA
 # ============================================================
 print("📊 Downloading current data...")
-# 🔧 FIX: Download without group_by to get consistent format
 StkData = yf.download(tickers, start=start_date, end=end_date, progress=False)
 
-# 🔧 FIX: Handle yfinance column structure
 if len(tickers) == 1:
-    # Single ticker - columns are simple
     print("   ℹ️  Single ticker mode")
-    StkData.reset_index(inplace=True)
 else:
-    # Multiple tickers - columns are MultiIndex
     print("   ℹ️  Multiple ticker mode - handling MultiIndex")
-    StkData.reset_index(inplace=True)
+StkData.reset_index(inplace=True)
 
-# Ensure Date column exists
 if 'Date' not in StkData.columns:
     if 'index' in StkData.columns:
         StkData = StkData.rename(columns={'index': 'Date'})
@@ -408,7 +469,6 @@ print(f"   📅 Date range: {StkData['Date'].min()} to {StkData['Date'].max()}")
 print(f"   📊 Data shape: {StkData.shape} (rows x columns)")
 print(f"   📊 Total trading days: {len(StkData)}")
 
-# 🔧 NEW: Download ATH data separately
 print("\n📈 Downloading all-time high data...")
 max_close_prices = {}
 for ticker in tickers:
@@ -433,8 +493,6 @@ print("✅ Data download complete\n")
 # ============================================================
 print("🎯 Calculating SPX Gamma Exposure...")
 
-# Every key the dashboard reads. Guarantees the JSON schema is always complete,
-# even if the gamma fetch or the throttle calculation fails.
 THROTTLE_DEFAULTS = {
     'gamma_throttle': 0,
     'rv_10day': 0,
@@ -453,7 +511,6 @@ spx_metrics = calculate_spx_gamma_metrics('_SPX')
 
 throttle_metrics = {}
 if 'error' not in spx_metrics:
-    # quote/options aren't used inside the throttle calc, so no second fetch needed
     throttle_metrics = calculate_gamma_throttle_metrics(
         quote=None,
         options=None,
@@ -480,28 +537,26 @@ if 'error' in spx_metrics and os.path.exists('spx_gamma.json'):
 
 with open('spx_gamma.json', 'w') as f:
     json.dump(spx_metrics, f, indent=2, default=str)
-print(f"💾 SPX gamma data saved to spx_gamma.json\n")
+print("💾 SPX gamma data saved to spx_gamma.json\n")
 # ########################## END BLOCK B ##############################
 
-# Save daily throttle history for charting
-if 'gamma_throttle' in spx_metrics and spx_metrics['gamma_throttle'] != 0:
+# Save daily throttle history for charting (skip stale/failed days)
+if spx_metrics.get('gamma_throttle', 0) != 0 and not spx_metrics.get('stale'):
     history_file = 'throttle_history.csv'
-    
-    # Create new row
+
     new_row = pd.DataFrame({
         'date': [spx_metrics['timestamp']],
         'throttle': [spx_metrics['gamma_throttle']],
         'rv_10': [spx_metrics['rv_10day']],
         'spot': [spx_metrics['spx_spot']],
         'flip': [spx_metrics['spx_flip']],
-        'regime': [spx_metrics['regime']]
+        'regime': [spx_metrics['regime']],
+        'source': [spx_metrics.get('data_source', '')],
     })
-    
-    # Append to history (or create if doesn't exist)
+
     try:
-        if pd.io.common.file_exists(history_file):
+        if os.path.exists(history_file):
             history = pd.read_csv(history_file)
-            # Don't duplicate today's entry
             history['date'] = pd.to_datetime(history['date'])
             new_row['date'] = pd.to_datetime(new_row['date'])
             if new_row['date'].iloc[0] not in history['date'].values:
@@ -509,14 +564,12 @@ if 'gamma_throttle' in spx_metrics and spx_metrics['gamma_throttle'] != 0:
                 history.to_csv(history_file, index=False)
                 print(f"✅ Throttle history updated: {len(history)} days")
             else:
-                print(f"ℹ️  Today's throttle data already in history")
+                print("ℹ️  Today's throttle data already in history")
         else:
             new_row.to_csv(history_file, index=False)
-            print(f"✅ Created throttle history file")
+            print("✅ Created throttle history file")
     except Exception as e:
         print(f"⚠️  Could not update throttle history: {e}")
-
-print(f"💾 SPX gamma data saved to spx_gamma.json\n")
 
 # ============================================================
 # INITIALIZE LOOP VARIABLES
@@ -530,41 +583,33 @@ rowList = []
 # ============================================================
 current_quad = 'Quad2'  # Manual input: Quad1, Quad2, Quad3, Quad4
 
+
 def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
-                               close, lrr, trr, upper_band, lower_band,
-                               ath_value, rsi, rvol_1m, rvol_3m,
-                               vix, vix_ma, vix_roc_ma, vol_roc_ma,
-                               chg_1d, chg_1w, chg_1m, chg_3m,
-                               volume_1d, volume_1w):
+                              close, lrr, trr, upper_band, lower_band,
+                              ath_value, rsi, rvol_1m, rvol_3m,
+                              vix, vix_ma, vix_roc_ma, vol_roc_ma,
+                              chg_1d, chg_1w, chg_1m, chg_3m,
+                              volume_1d, volume_1w):
     """
     Calculate composite Signal Strength Score (-100 to +100)
-    Based on Rate of Change of PRICE, VOLUME, and VOLATILITY.
-
     Returns: (ss_score, ss_status, ss_action, warning_level, warning_flags)
     """
-
-    # ============================================================
-    # LAYER 1: TREND ALIGNMENT (max ±30 points)
-    # ============================================================
+    # LAYER 1: TREND ALIGNMENT (max ±30)
     trend_alignment = {
-        ('Bullish', 'Bullish'):   30,
-        ('Bullish', 'Neutral'):   15,
-        ('Neutral', 'Bullish'):   10,
-        ('Neutral', 'Neutral'):    0,
-        ('Bearish', 'Bullish'):   -5,
-        ('Bullish', 'Bearish'):  -10,
-        ('Bearish', 'Neutral'):  -15,
-        ('Neutral', 'Bearish'):  -20,
-        ('Bearish', 'Bearish'):  -30,
+        ('Bullish', 'Bullish'): 30,
+        ('Bullish', 'Neutral'): 15,
+        ('Neutral', 'Bullish'): 10,
+        ('Neutral', 'Neutral'): 0,
+        ('Bearish', 'Bullish'): -5,
+        ('Bullish', 'Bearish'): -10,
+        ('Bearish', 'Neutral'): -15,
+        ('Neutral', 'Bearish'): -20,
+        ('Bearish', 'Bearish'): -30,
     }
-
     layer1_score = trend_alignment.get((trade, trend), 0)
 
-    # ============================================================
-    # LAYER 2: RISK RANGE POSITION (max ±25 points)
-    # ============================================================
+    # LAYER 2: RISK RANGE POSITION (max ±25)
     layer2_score = 0
-
     if trr > lrr and (trr - lrr) > 0:
         range_width = trr - lrr
         position_in_range = (close - lrr) / range_width
@@ -577,7 +622,6 @@ def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
                 layer2_score = -25
             else:
                 layer2_score = 5
-
         elif close >= trr:
             if upper_band == 'HATH':
                 layer2_score = 15
@@ -587,48 +631,33 @@ def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
                 layer2_score = -5
             else:
                 layer2_score = -10
-
         elif position_in_range <= 0.25:
-            if trade == 'Bullish' or trend == 'Bullish':
-                layer2_score = 18
-            else:
-                layer2_score = 0
-
+            layer2_score = 18 if (trade == 'Bullish' or trend == 'Bullish') else 0
         elif position_in_range <= 0.50:
-            if trade == 'Bullish' and trend == 'Bullish':
-                layer2_score = 10
-            else:
-                layer2_score = 2
-
+            layer2_score = 10 if (trade == 'Bullish' and trend == 'Bullish') else 2
         elif position_in_range <= 0.75:
             layer2_score = -3
-
         else:
             layer2_score = -8
 
-    # ============================================================
-    # LAYER 3: BAND PATTERN (max ±20 points)
-    # ============================================================
+    # LAYER 3: BAND PATTERN (max ±20)
     band_scores = {
-        ('HATH', 'HL'):       20,
-        ('HH', 'HL'):         15,
+        ('HATH', 'HL'): 20,
+        ('HH', 'HL'): 15,
         ('HATH', 'Brownian'): 14,
-        ('HH', 'Brownian'):   10,
-        ('Brownian', 'HL'):    5,
-        ('HATH', 'LL'):        3,
-        ('HH', 'LL'):         -2,
+        ('HH', 'Brownian'): 10,
+        ('Brownian', 'HL'): 5,
+        ('HATH', 'LL'): 3,
+        ('HH', 'LL'): -2,
         ('Brownian', 'Brownian'): 0,
-        ('LH', 'HL'):         -3,
-        ('LH', 'Brownian'):   -8,
-        ('Brownian', 'LL'):  -12,
-        ('LH', 'LL'):        -20,
+        ('LH', 'HL'): -3,
+        ('LH', 'Brownian'): -8,
+        ('Brownian', 'LL'): -12,
+        ('LH', 'LL'): -20,
     }
-
     layer3_score = band_scores.get((upper_band, lower_band), 0)
 
-    # ============================================================
-    # LAYER 4: VOLATILITY REGIME (max ±15 points)
-    # ============================================================
+    # LAYER 4: VOLATILITY REGIME (max ±15)
     if vix < 15:
         vix_bucket_score = 6
     elif vix < 20:
@@ -668,11 +697,8 @@ def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
 
     layer4_score = vix_bucket_score + rvol_score + vix_roc_score
 
-    # ============================================================
-    # LAYER 5: MOMENTUM CONFIRMATION (max ±10 points)
-    # ============================================================
+    # LAYER 5: MOMENTUM CONFIRMATION (max ±10)
     layer5_score = 0
-
     pos_count = sum([1 for x in [chg_1w, chg_1m, chg_3m] if x is not None and x > 0])
     neg_count = sum([1 for x in [chg_1w, chg_1m, chg_3m] if x is not None and x < 0])
 
@@ -689,69 +715,46 @@ def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
         if 50 <= rsi <= 65:
             layer5_score += 5
         elif 40 <= rsi < 50:
-            if trend == 'Bullish':
-                layer5_score += 3
-            else:
-                layer5_score -= 1
+            layer5_score += 3 if trend == 'Bullish' else -1
         elif 65 < rsi <= 70:
             layer5_score += 2
         elif rsi > 70:
             layer5_score -= 3
         elif 30 <= rsi < 40:
-            if trend == 'Bullish':
-                layer5_score += 2
-            else:
-                layer5_score -= 3
+            layer5_score += 2 if trend == 'Bullish' else -3
         elif rsi < 30:
-            if trend == 'Bullish':
-                layer5_score += 3
-            else:
-                layer5_score -= 5
+            layer5_score += 3 if trend == 'Bullish' else -5
 
     layer5_score = max(-10, min(10, layer5_score))
 
-    # ============================================================
     # COMPOSITE SCORE
-    # ============================================================
     raw_score = layer1_score + layer2_score + layer3_score + layer4_score + layer5_score
     ss_score = max(-100, min(100, raw_score))
 
-    # ============================================================
     # WARNING FLAGS
-    # ============================================================
-    warnings = []
-
+    warnings_list = []
     if trade_chg == '⚠':
-        warnings.append('Trade Flip')
-
+        warnings_list.append('Trade Flip')
     if trend_chg == '⚠':
-        warnings.append('Trend Flip')
-
+        warnings_list.append('Trend Flip')
     if vix_roc_ma is not None and vix_ma is not None:
         if vix_roc_ma > 0.08 and vix_ma >= 15:
-            warnings.append('VIX Spike')
-
+            warnings_list.append('VIX Spike')
     if vol_roc_ma is not None and vol_roc_ma > 0.27:
-        warnings.append('Vol Spike')
-
+        warnings_list.append('Vol Spike')
     if rsi is not None and (rsi > 70 or rsi < 30):
-        warnings.append('RSI Extreme')
-
+        warnings_list.append('RSI Extreme')
     if rvol_1m > 0 and rvol_3m > 0 and rvol_1m > rvol_3m * 1.10:
-        warnings.append('RVOL Cross')
-
+        warnings_list.append('RVOL Cross')
     if chg_1d is not None and abs(chg_1d) > 2.0:
-        warnings.append('Big Move')
+        warnings_list.append('Big Move')
 
-    warning_level = min(3, len(warnings))
-    warning_flags = ', '.join(warnings) if warnings else 'None'
+    warning_level = min(3, len(warnings_list))
+    warning_flags = ', '.join(warnings_list) if warnings_list else 'None'
 
-    # ============================================================
     # STATUS DETERMINATION
-    # ============================================================
     is_bullish = (trade == 'Bullish' or trend == 'Bullish')
     is_bearish = (trade == 'Bearish' and trend == 'Bearish')
-    is_neutral = not is_bullish and not is_bearish
 
     if is_bullish:
         if warning_level >= 3:
@@ -761,11 +764,10 @@ def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
             ss_status = '🟠 BULL CAUTION'
             ss_action = 'Multiple warnings — stop buying, tighten stops'
         elif warning_level == 1:
+            ss_status = '🟡 BULL WATCH'
             if ss_score >= 60:
-                ss_status = '🟡 BULL WATCH'
                 ss_action = 'Strong but warning active — reduce aggression'
             else:
-                ss_status = '🟡 BULL WATCH'
                 ss_action = 'Early stress — reduce aggression, stop adding'
         else:
             if ss_score >= 80:
@@ -839,8 +841,9 @@ def calculate_signal_strength(trade, trend, trade_chg, trend_chg,
 
     return ss_score, ss_status, ss_action, warning_level, warning_flags
 
+
 # ============================================================
-# MAIN PROCESSING LOOP - 🔧 COMPLETELY REWRITTEN
+# MAIN PROCESSING LOOP
 # ============================================================
 print("🔄 Processing tickers...\n")
 
@@ -848,99 +851,79 @@ for x in tickers:
     print(f"{'='*60}")
     print(f"🔍 Processing: {x}")
     print(f"{'='*60}")
-    
+
     try:
-        # 🔧 FIX: Create a completely clean DataFrame with reset index
         ticker_data = pd.DataFrame()
-        
-        # Extract Close and Volume for this ticker
+
         if isinstance(StkData['Close'], pd.DataFrame):
-            # MultiIndex format (multiple tickers)
-            ticker_data['Close'] = StkData['Close'][x].values  # 🔧 Use .values to avoid index issues
+            ticker_data['Close'] = StkData['Close'][x].values
             ticker_data['Volume'] = StkData['Volume'][x].values
             ticker_data['VIX'] = StkData['Close']['^VIX'].values
             ticker_data['SP_Volume'] = StkData['Volume']['^GSPC'].values
-            ticker_data['SP500_Close'] = StkData['Close']['^GSPC'].values  # 🔧 ADDed THIS LINE
+            ticker_data['SP500_Close'] = StkData['Close']['^GSPC'].values
             ticker_data['Date'] = StkData['Date'].values
         else:
-            # Single ticker format (shouldn't happen with multiple tickers)
             ticker_data['Close'] = StkData['Close'].values
             ticker_data['Volume'] = StkData['Volume'].values
             ticker_data['VIX'] = StkData['Close'].values
             ticker_data['SP_Volume'] = StkData['Volume'].values
+            ticker_data['SP500_Close'] = StkData['Close'].values
             ticker_data['Date'] = StkData['Date'].values
-        
-        # 🔧 CRITICAL: Remove any NaN rows from Close prices
+
         ticker_data = ticker_data.dropna(subset=['Close']).reset_index(drop=True)
-        
-        # Now work with the clean ticker_data DataFrame
         data = ticker_data.copy()
-        
-        # Check if we have valid data
+
         non_null_count = len(data)
         print(f"   ✅ Loaded {non_null_count} valid data points")
-        
-        if non_null_count < 63:  # Minimum for 3M calculations
+
+        if non_null_count < 63:
             print(f"   ⚠️  Insufficient data ({non_null_count} days), skipping...")
             continue
-        
-        # 🔧 FIX: Weighted Moving Average
-        WeightList = [.5, .5, 2, 3, 4, 5, 6]
-        weights = np.array(WeightList)
-        wma7 = data['Close'].rolling(7).apply(lambda prices: np.dot(prices, weights)/weights.sum(), raw=True)
+
+        # Weighted Moving Average
+        weights = np.array([.5, .5, 2, 3, 4, 5, 6])
+        wma7 = data['Close'].rolling(7).apply(lambda prices: np.dot(prices, weights) / weights.sum(), raw=True)
         data['WMA7'] = wma7.round(3)
         data['SMA7'] = data['Close'].rolling(9).mean()
 
-        # 🔧 FIX: Beta Calculation with proper SP500 data
+        # Beta
         data['Stock_Returns'] = data['Close'].pct_change()
         data['SP500_Returns'] = data['SP500_Close'].pct_change()
-        
-        # Only calculate Beta if we have enough data
+
         if non_null_count >= 252:
             try:
-                # Simple approach: Calculate Beta for the most recent 252 days
                 stock_returns = data['Stock_Returns'].dropna()
                 market_returns = data['SP500_Returns'].dropna()
-                
-                # Make sure we have enough data points
+
                 if len(stock_returns) >= 252 and len(market_returns) >= 252:
-                    # Get last 252 days
                     stock_ret_252 = stock_returns.iloc[-252:].values
                     market_ret_252 = market_returns.iloc[-252:].values
-                    
-                    # Align the arrays (in case of different lengths due to NaN)
+
                     min_len = min(len(stock_ret_252), len(market_ret_252))
                     stock_ret_252 = stock_ret_252[-min_len:]
                     market_ret_252 = market_ret_252[-min_len:]
-                    
-                    # Remove any remaining NaN pairs
+
                     mask = ~(np.isnan(stock_ret_252) | np.isnan(market_ret_252))
                     stock_ret_clean = stock_ret_252[mask]
                     market_ret_clean = market_ret_252[mask]
-                    
-                    if len(stock_ret_clean) >= 200:  # Need at least 200 valid pairs
-                        # Calculate Beta = Covariance(stock, market) / Variance(market)
-                        covariance_matrix = np.cov(stock_ret_clean, market_ret_clean)
-                        covariance = covariance_matrix[0, 1]
+
+                    if len(stock_ret_clean) >= 200:
+                        covariance = np.cov(stock_ret_clean, market_ret_clean)[0, 1]
                         variance = np.var(market_ret_clean, ddof=1)
-                        
+
                         if variance > 0 and not np.isnan(variance):
                             beta_value = covariance / variance
-                            
-                            # Assign Beta to all rows (or just the last row)
                             data['Beta_1Y'] = beta_value
-                            
                             print(f"   ✅ Beta calculated: {beta_value:.3f} ({len(stock_ret_clean)} valid pairs)")
                         else:
                             data['Beta_1Y'] = np.nan
-                            print(f"   ⚠️  Beta: Market variance is zero or NaN")
+                            print("   ⚠️  Beta: Market variance is zero or NaN")
                     else:
                         data['Beta_1Y'] = np.nan
                         print(f"   ⚠️  Beta: Only {len(stock_ret_clean)} valid pairs (need 200+)")
                 else:
                     data['Beta_1Y'] = np.nan
                     print(f"   ⚠️  Beta: Insufficient returns data (stock: {len(stock_returns)}, market: {len(market_returns)})")
-                    
             except Exception as e:
                 data['Beta_1Y'] = np.nan
                 print(f"   ❌ Beta calculation error: {str(e)}")
@@ -951,54 +934,49 @@ for x in tickers:
         # Standard Deviation
         data['STD_DEV'] = data['Close'].rolling(7).std()
 
-        # Risk Range Calculation
+        # Risk Range
         sigma_u = 1.4
         sigma_l = 1.8
         data['UPPER'] = data['WMA7'] + (data['STD_DEV'] * sigma_u)
         data['LOWER'] = data['SMA7'] - (data['STD_DEV'] * sigma_l)
 
-        # VIX Calculations
+        # VIX
         data['VIX_MA'] = data['VIX'].rolling(2).mean()
         data['VIX_ROC'] = data['VIX'].pct_change().abs()
         data['VIX_ROC_MA'] = data['VIX_ROC'].rolling(2).mean()
 
-        # Volume Calculations
+        # Volume
         data['VOL'] = data['SP_Volume']
         data['VOL_MA'] = data['VOL'].rolling(7).mean()
         data['VOL_ROC'] = data['VOL'].pct_change().abs()
         data['VOL_ROC_MA'] = data['VOL_ROC'].rolling(2).mean()
 
         # Final Risk Range with VIX/Volume Adjustment
-        conditions_u = [(data['VIX_ROC_MA'] > 0.08) & (data['VIX_MA'] >= 15) & (data['VOL_ROC_MA'] > 0.27), 
-                        (data['VIX_MA'].notna())]
+        stress = (data['VIX_ROC_MA'] > 0.08) & (data['VIX_MA'] >= 15) & (data['VOL_ROC_MA'] > 0.27)
+        conditions_u = [stress, data['VIX_MA'].notna()]
         choices_u = [data['UPPER'] * .9875, data['UPPER']]
         data['TOP_END'] = np.select(conditions_u, choices_u, default=data['UPPER']).round(2)
 
-        conditions_l = [(data['VIX_ROC_MA'] > 0.08) & (data['VIX_MA'] >= 15) & (data['VOL_ROC_MA'] > 0.27), 
-                        (data['VIX_MA'].notna())]
+        conditions_l = [stress, data['VIX_MA'].notna()]
         choices_l = [data['LOWER'] * .99, data['LOWER']]
         data['BOTTOM_END'] = np.select(conditions_l, choices_l, default=data['LOWER']).round(2)
 
         data['DOWN_PCT'] = (((data['LOWER'] - data['Close']) / data['Close']) * 100).round(2)
         data['UP_PCT'] = (((data['UPPER'] - data['Close']) / data['Close']) * 100).round(2)
-        
-        # 🔧 DEBUG: Check if risk range was calculated
-        last_top = data['TOP_END'].iloc[-1] if len(data) > 0 else None
-        last_bottom = data['BOTTOM_END'].iloc[-1] if len(data) > 0 else None
-        print(f"   Risk Range: Bottom={last_bottom}, Top={last_top}")
-        
+
+        print(f"   Risk Range: Bottom={data['BOTTOM_END'].iloc[-1]}, Top={data['TOP_END'].iloc[-1]}")
+
         # Trade and Trend Levels
         data['Trade_Level'] = data['Close'].shift(periods=15).round(2)
         data['Trend_Level'] = data['Close'].shift(periods=62).round(2)
-        
+
         condlist1 = [data['Trade_Level'] < data['Close'], data['Trade_Level'] > data['Close']]
         condlist = [data['Trend_Level'] < data['Close'], data['Trend_Level'] > data['Close']]
         choicelist = ['Bullish', 'Bearish']
-        
+
         data['Trade'] = np.select(condlist1, choicelist, 'Neutral')
         data['Trend'] = np.select(condlist, choicelist, 'Neutral')
 
-        # Change Indicators
         data['Trade_Change'] = np.where(data['Trade'] != data['Trade'].shift(1), '⚠', '')
         data['Trend_Change'] = np.where(data['Trend'] != data['Trend'].shift(1), '⚠', '')
 
@@ -1007,38 +985,25 @@ for x in tickers:
         data['1W_change'] = data['Close'].pct_change(periods=5).round(4) * 100
         data['1M_change'] = data['Close'].pct_change(periods=21).round(4) * 100
         data['3M_change'] = data['Close'].pct_change(periods=63).round(4) * 100
-        
-        # Volatility Calculations
+
+        # Volatility
         data['30D_sd'] = data['change_1D'].rolling(21).std()
         data['90D_sd'] = data['change_1D'].rolling(63).std()
         data['Vlty'] = data['30D_sd'] * 15.87450786638754
-        data['Vlty_3m'] = np.maximum(0, data['90D_sd'] * (252**0.5))
+        data['Vlty_3m'] = np.maximum(0, data['90D_sd'] * (252 ** 0.5))
 
-        # 🔧 DEBUG: Check volatility calculations
-        last_rvol_1m = data['Vlty'].iloc[-1] if len(data) > 0 else None
-        last_rvol_3m = data['Vlty_3m'].iloc[-1] if len(data) > 0 else None
-        print(f"   RVOL: 1M={last_rvol_1m}, 3M={last_rvol_3m}")
+        print(f"   RVOL: 1M={data['Vlty'].iloc[-1]}, 3M={data['Vlty_3m'].iloc[-1]}")
 
         # Band Analysis
-        if len(data) >= 63:
-            data['H_TRR'] = data['UPPER'].iloc[-63:-2].max()
-            data['L_TRR'] = data['UPPER'].iloc[-63:-2].min()
-            data['H_LRR'] = data['LOWER'].iloc[-63:-2].max()
-            data['L_LRR'] = data['LOWER'].iloc[-63:-2].min()
-            data['C_TRR'] = data['UPPER'].iloc[-1]
-            data['C_LRR'] = data['LOWER'].iloc[-1]
-        else:
-            data['H_TRR'] = data['UPPER'].max()
-            data['L_TRR'] = data['UPPER'].min()
-            data['H_LRR'] = data['LOWER'].max()
-            data['L_LRR'] = data['LOWER'].min()
-            data['C_TRR'] = data['UPPER'].iloc[-1]
-            data['C_LRR'] = data['LOWER'].iloc[-1]
+        data['H_TRR'] = data['UPPER'].iloc[-63:-2].max()
+        data['L_TRR'] = data['UPPER'].iloc[-63:-2].min()
+        data['H_LRR'] = data['LOWER'].iloc[-63:-2].max()
+        data['L_LRR'] = data['LOWER'].iloc[-63:-2].min()
+        data['C_TRR'] = data['UPPER'].iloc[-1]
+        data['C_LRR'] = data['LOWER'].iloc[-1]
 
-        # Get ATH value
         ath_value = max_close_prices.get(x, None)
 
-        # Upper Band Logic with HATH Detection
         if ath_value is not None and not pd.isna(ath_value):
             condlist_high = [
                 data['C_TRR'] > ath_value,
@@ -1058,7 +1023,6 @@ for x in tickers:
         data['Upper Band'] = np.select(condlist_high, choice_high, 'Brownian')
         data['HATH_Flag'] = np.where(data['Upper Band'] == 'HATH', 1, 0)
 
-        # Lower Band Logic
         condlist_low = [data['C_LRR'] > data['H_LRR'], data['C_LRR'] < data['L_LRR'], data['C_LRR'] < data['H_LRR']]
         choice_low = ['HL', 'LL', 'Brownian']
         data['Lower Band'] = np.select(condlist_low, choice_low, 'Brownian')
@@ -1069,17 +1033,15 @@ for x in tickers:
         data['Volume_1M'] = data['Volume'].pct_change(periods=21).round(4) * 100
         data['Volume_3M'] = data['Volume'].pct_change(periods=63).round(4) * 100
 
-        # RSI Calculation
+        # RSI
         periods = 14
         close_delta = data['Close'].diff()
         up = close_delta.clip(lower=0)
         down = -1 * close_delta.clip(upper=0)
         ma_up = up.ewm(com=periods - 1, adjust=True, min_periods=periods).mean()
         ma_down = down.ewm(com=periods - 1, adjust=True, min_periods=periods).mean()
-        rsi = ma_up / ma_down
-        data['RSI'] = 100 - (100 / (1 + rsi))
+        data['RSI'] = 100 - (100 / (1 + ma_up / ma_down))
 
-        # RSI Level
         condlist_rsi = [data['RSI'] > 70, data['RSI'] < 30, (data['RSI'] >= 30) & (data['RSI'] <= 70)]
         choice_rsi = ['Overbought', 'Oversold', 'In-Range']
         data['Level'] = np.select(condlist_rsi, choice_rsi, 'In-Range')
@@ -1087,16 +1049,12 @@ for x in tickers:
         # Machine Classification
         current_rvol_1m = data['Vlty'].iloc[-1]
         current_rvol_3m = data['Vlty_3m'].iloc[-1]
-
         if pd.notna(current_rvol_1m) and pd.notna(current_rvol_3m) and current_rvol_3m > 0:
-            if current_rvol_1m < current_rvol_3m:
-                machine_classification = 'Systematic Buying'
-            else:
-                machine_classification = 'Systematic Selling'
+            machine_classification = 'Systematic Buying' if current_rvol_1m < current_rvol_3m else 'Systematic Selling'
         else:
-            machine_classification = 'Systematic Selling'  # Default
+            machine_classification = 'Systematic Selling'
 
-        # Calculate Signal Strength
+        # Signal Strength
         ss_score, ss_status, ss_action, warning_level, warning_flags = calculate_signal_strength(
             trade=data['Trade'].iloc[-1],
             trend=data['Trend'].iloc[-1],
@@ -1123,47 +1081,46 @@ for x in tickers:
             volume_1w=data['Volume_1W'].iloc[-1]
         )
 
-        # Build Row for Summary
         rowList = [
-            x, 
-            data['Close'].iloc[-1], 
-            data['BOTTOM_END'].iloc[-1], 
-            data['TOP_END'].iloc[-1], 
-            data['DOWN_PCT'].iloc[-1], 
-            data['UP_PCT'].iloc[-1], 
-            data['Lower Band'].iloc[-1], 
-            data['Upper Band'].iloc[-1], 
-            ath_value, 
-            data['Trade_Level'].iloc[-1], 
-            data['Trend_Level'].iloc[-1], 
-            data['Trade'].iloc[-1], 
+            x,
+            data['Close'].iloc[-1],
+            data['BOTTOM_END'].iloc[-1],
+            data['TOP_END'].iloc[-1],
+            data['DOWN_PCT'].iloc[-1],
+            data['UP_PCT'].iloc[-1],
+            data['Lower Band'].iloc[-1],
+            data['Upper Band'].iloc[-1],
+            ath_value,
+            data['Trade_Level'].iloc[-1],
+            data['Trend_Level'].iloc[-1],
+            data['Trade'].iloc[-1],
             data['Trade_Change'].iloc[-1],
-            data['Trend'].iloc[-1], 
-            data['Trend_Change'].iloc[-1], 
+            data['Trend'].iloc[-1],
+            data['Trend_Change'].iloc[-1],
             data['change_1D'].iloc[-1],
-            data['1W_change'].iloc[-1], 
-            data['1M_change'].iloc[-1], 
+            data['1W_change'].iloc[-1],
+            data['1M_change'].iloc[-1],
             data['3M_change'].iloc[-1],
-            data['Vlty'].iloc[-1], 
-            data['Vlty_3m'].iloc[-1], 
+            data['Vlty'].iloc[-1],
+            data['Vlty_3m'].iloc[-1],
             machine_classification,
-            data['Volume_1D'].iloc[-1], 
-            data['Volume_1W'].iloc[-1], 
+            data['Volume_1D'].iloc[-1],
+            data['Volume_1W'].iloc[-1],
             data['Volume_1M'].iloc[-1],
-            data['Volume_3M'].iloc[-1], 
-            data['RSI'].iloc[-1], 
-            data['Level'].iloc[-1], 
-            data['Beta_1Y'].iloc[-1], 
-            ss_score, 
-            ss_status, 
-            ss_action, 
-            warning_level, 
+            data['Volume_3M'].iloc[-1],
+            data['RSI'].iloc[-1],
+            data['Level'].iloc[-1],
+            data['Beta_1Y'].iloc[-1],
+            ss_score,
+            ss_status,
+            ss_action,
+            warning_level,
             warning_flags
         ]
 
         summaryList.append(rowList)
         print(f"   ✅ {x} processing complete\n")
-        
+
     except Exception as e:
         print(f"   ❌ ERROR processing {x}: {str(e)}")
         import traceback
@@ -1189,11 +1146,9 @@ print("📋 Summary DataFrame created")
 print(f"   Rows: {len(smry)}")
 print(f"   Columns: {len(smry.columns)}")
 
-# 🔧 DEBUG: Check for missing data in output
 print("\n🔍 Checking for missing data in output:")
 for col in ['Bottom End', 'Top End', 'RVOL_1M', 'RVOL_3M', 'Beta_1Y']:
-    missing_count = smry[col].isna().sum()
-    print(f"   {col:15s}: {missing_count} missing values")
+    print(f"   {col:15s}: {smry[col].isna().sum()} missing values")
 
 # ============================================================
 # SAVE TO CSV
