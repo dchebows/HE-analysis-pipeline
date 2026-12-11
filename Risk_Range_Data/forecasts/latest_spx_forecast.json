@@ -1,25 +1,28 @@
 {
   "ticker": "^GSPC",
-  "forecast_date": "2026-12-10",
-  "based_on_date": "2026-12-09",
-  "based_on_close": 7258.06982421875,
-  "vix": 20.729999542236328,
+  "forecast_date": "2026-12-11",
+  "based_on_date": "2026-12-10",
+  "based_on_close": 7046.56982421875,
+  "vix": 26.229999542236328,
   "regime": "chop",
-  "forecast_high": 7322.941331535289,
-  "forecast_low": 7150.231086181894,
-  "high_pct": 0.8937845582592098,
-  "low_pct": -1.4857770819043266,
-  "range_width": 172.71024535339438,
-  "floor_active": false,
+  "forecast_high": 7123.711531305283,
+  "forecast_low": 6919.1376968124105,
+  "high_pct": 1.094741257248315,
+  "low_pct": -1.8084277965764408,
+  "range_width": 204.57383449287227,
+  "floor_active": true,
   "reference_levels": {
-    "trr_50": 7301.850669651577,
-    "llr_90": 7157.150702541951,
-    "llr_80": 7170.628454977877
+    "trr_50": 7068.691831979668,
+    "llr_90": 6932.4903557989055,
+    "llr_80": 6925.67224072885
   },
   "risks": [
-    "Predicted range (2.38%) above 90th percentile for regime"
+    "Range persistence detected (1.00x median) \u2014 floor applied",
+    "High VIX velocity (20.2%) \u2014 elevated tail risk",
+    "VIX at 26.2, approaching get_out threshold (30)",
+    "Predicted range (2.90%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-10 05:35:09 EST",
+  "timestamp": "2026-12-11 06:40:18 EST",
   "model_version": "v4",
   "status": "success"
 }
