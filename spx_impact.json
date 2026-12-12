@@ -1,131 +1,131 @@
 {
-  "trading_date": "2026-12-10",
-  "generated": "2026-12-11 06:34:33",
+  "trading_date": "2026-12-11",
+  "generated": "2026-12-12 06:51:18",
   "n_stocks": 503,
   "n_total": 503,
-  "spx_est_move": -2.8759,
+  "spx_est_move": 0.26,
   "top_positive": [
     {
       "ticker": "AVGO",
-      "ret": 1.9882,
-      "impact": 0.0453,
-      "weight": 2.2781
+      "ret": 8.7212,
+      "impact": 0.2158,
+      "weight": 2.4741
     },
     {
-      "ticker": "ABBV",
-      "ret": 0.5145,
-      "impact": 0.0039,
-      "weight": 0.7661
+      "ticker": "META",
+      "ret": 5.8521,
+      "impact": 0.1519,
+      "weight": 2.5959
     },
     {
-      "ticker": "SKYD",
-      "ret": 7.4419,
-      "impact": 0.0038,
-      "weight": 0.0517
+      "ticker": "MU",
+      "ret": 6.619,
+      "impact": 0.084,
+      "weight": 1.2689
     },
     {
-      "ticker": "AZO",
-      "ret": 2.6473,
-      "impact": 0.002,
-      "weight": 0.0745
+      "ticker": "NVDA",
+      "ret": 1.5609,
+      "impact": 0.0706,
+      "weight": 4.522
     },
     {
-      "ticker": "CPRT",
-      "ret": 4.4801,
-      "impact": 0.002,
-      "weight": 0.0438
+      "ticker": "AMZN",
+      "ret": 1.0004,
+      "impact": 0.0403,
+      "weight": 4.0321
     },
     {
-      "ticker": "MCK",
-      "ret": 0.7676,
-      "impact": 0.0014,
-      "weight": 0.1847
+      "ticker": "AMD",
+      "ret": 3.1488,
+      "impact": 0.0324,
+      "weight": 1.0277
     },
     {
-      "ticker": "T",
-      "ret": 0.627,
-      "impact": 0.0014,
-      "weight": 0.2239
+      "ticker": "GE",
+      "ret": 3.3403,
+      "impact": 0.0177,
+      "weight": 0.5285
     },
     {
-      "ticker": "MCD",
-      "ret": 0.3613,
-      "impact": 0.0011,
-      "weight": 0.2958
+      "ticker": "AMAT",
+      "ret": 4.3685,
+      "impact": 0.0159,
+      "weight": 0.3633
     },
     {
-      "ticker": "APP",
-      "ret": 0.3135,
-      "impact": 0.0007,
-      "weight": 0.2148
+      "ticker": "NFLX",
+      "ret": 3.1672,
+      "impact": 0.0119,
+      "weight": 0.3755
     },
     {
-      "ticker": "KHC",
-      "ret": 1.5022,
-      "impact": 0.0007,
-      "weight": 0.0438
+      "ticker": "KLAC",
+      "ret": 4.2936,
+      "impact": 0.0117,
+      "weight": 0.2735
     }
   ],
   "top_negative": [
     {
-      "ticker": "NVDA",
-      "ret": -5.4585,
-      "impact": -0.2448,
-      "weight": 4.4847
+      "ticker": "GOOG",
+      "ret": -1.3192,
+      "impact": -0.0635,
+      "weight": 4.8097
     },
     {
       "ticker": "AAPL",
-      "ret": -3.0772,
-      "impact": -0.2258,
-      "weight": 7.3387
+      "ret": -0.8142,
+      "impact": -0.0592,
+      "weight": 7.271
     },
     {
       "ticker": "GOOGL",
-      "ret": -3.7375,
-      "impact": -0.1848,
-      "weight": 4.9456
+      "ret": -1.1508,
+      "impact": -0.0562,
+      "weight": 4.8833
     },
     {
-      "ticker": "GOOG",
-      "ret": -3.6792,
-      "impact": -0.1795,
-      "weight": 4.8794
+      "ticker": "XOM",
+      "ret": -5.2605,
+      "impact": -0.0484,
+      "weight": 0.9193
+    },
+    {
+      "ticker": "CVX",
+      "ret": -5.5265,
+      "impact": -0.0316,
+      "weight": 0.5722
+    },
+    {
+      "ticker": "DELL",
+      "ret": -8.8457,
+      "impact": -0.0245,
+      "weight": 0.2771
     },
     {
       "ticker": "MSFT",
-      "ret": -3.5576,
-      "impact": -0.1726,
-      "weight": 4.8504
+      "ret": -0.3827,
+      "impact": -0.0185,
+      "weight": 4.8266
     },
     {
-      "ticker": "AMZN",
-      "ret": -2.9742,
-      "impact": -0.1189,
-      "weight": 3.9966
+      "ticker": "COP",
+      "ret": -5.0518,
+      "impact": -0.0113,
+      "weight": 0.2242
     },
     {
-      "ticker": "AMD",
-      "ret": -6.943,
-      "impact": -0.0693,
-      "weight": 0.9974
+      "ticker": "COST",
+      "ret": -1.6355,
+      "impact": -0.0112,
+      "weight": 0.6877
     },
     {
-      "ticker": "LLY",
-      "ret": -2.6789,
-      "impact": -0.0484,
-      "weight": 1.8049
-    },
-    {
-      "ticker": "MU",
-      "ret": -3.9657,
-      "impact": -0.0472,
-      "weight": 1.1914
-    },
-    {
-      "ticker": "JPM",
-      "ret": -3.0414,
-      "impact": -0.0362,
-      "weight": 1.1908
+      "ticker": "BRK-B",
+      "ret": -0.5022,
+      "impact": -0.0088,
+      "weight": 1.76
     }
   ]
 }
