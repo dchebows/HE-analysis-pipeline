@@ -1,8 +1,8 @@
 {
-  "gamma_throttle": -79.64,
-  "rv_10day": 18.58,
-  "vix": 23.25,
-  "dist_to_flip_pct": -4.48,
+  "gamma_throttle": -80.96,
+  "rv_10day": 17.26,
+  "vix": 23.83,
+  "dist_to_flip_pct": -4.11,
   "regime": "DEEP NEGATIVE GAMMA",
   "regime_description": "Extreme negative gamma. Crash/melt-up dynamics possible.",
   "risk_level": "EXTREME",
@@ -10,15 +10,15 @@
   "vol_signal": "BUY VOLATILITY / TREND FOLLOW",
   "dir_signal": "FOLLOW THE TREND",
   "key_levels": {
-    "gamma_flip": 7383.0,
-    "put_wall": 7161.0,
-    "call_wall": 7278.0,
-    "danger_zone": 7014.0
+    "gamma_flip": 7307.0,
+    "put_wall": 7088.0,
+    "call_wall": 7229.0,
+    "danger_zone": 6942.0
   },
-  "spx_gamma": -88.27,
-  "spx_spot": 7066.17,
-  "spx_flip": 7382.66,
-  "timestamp": "2026-12-12 01:04:46",
+  "spx_gamma": -91.49,
+  "spx_spot": 7018.7,
+  "spx_flip": 7307.45,
+  "timestamp": "2026-12-15 14:46:26",
   "symbol": "_SPX",
   "data_source": "CBOE delayed quotes"
 }
