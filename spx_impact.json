@@ -1,131 +1,131 @@
 {
   "trading_date": "2026-12-15",
-  "generated": "2026-12-15 10:35:11",
+  "generated": "2026-12-15 11:01:10",
   "n_stocks": 503,
   "n_total": 503,
-  "spx_est_move": -0.2878,
+  "spx_est_move": -0.4791,
   "top_positive": [
     {
-      "ticker": "ORCL",
-      "ret": 9.2951,
-      "impact": 0.0468,
-      "weight": 0.5035
+      "ticker": "MU",
+      "ret": 3.4865,
+      "impact": 0.0455,
+      "weight": 1.3039
     },
     {
-      "ticker": "TSLA",
-      "ret": 1.9858,
-      "impact": 0.0435,
-      "weight": 2.1883
+      "ticker": "ORCL",
+      "ret": 8.8032,
+      "impact": 0.0442,
+      "weight": 0.502
     },
     {
       "ticker": "META",
-      "ret": 1.5748,
-      "impact": 0.0404,
-      "weight": 2.5677
+      "ret": 1.3942,
+      "impact": 0.0358,
+      "weight": 2.5647
     },
     {
-      "ticker": "MU",
-      "ret": 2.5701,
-      "impact": 0.0331,
-      "weight": 1.2889
+      "ticker": "TSLA",
+      "ret": 1.3225,
+      "impact": 0.0288,
+      "weight": 2.1802
     },
     {
       "ticker": "AVGO",
-      "ret": 1.2208,
-      "impact": 0.0308,
-      "weight": 2.5198
-    },
-    {
-      "ticker": "AMZN",
-      "ret": 0.683,
-      "impact": 0.0282,
-      "weight": 4.1317
-    },
-    {
-      "ticker": "MSFT",
-      "ret": 0.369,
-      "impact": 0.0176,
-      "weight": 4.7824
-    },
-    {
-      "ticker": "PLTR",
-      "ret": 1.8563,
-      "impact": 0.012,
-      "weight": 0.6469
+      "ret": 0.9393,
+      "impact": 0.0237,
+      "weight": 2.518
     },
     {
       "ticker": "PANW",
-      "ret": 1.9942,
-      "impact": 0.0108,
-      "weight": 0.5398
+      "ret": 2.2923,
+      "impact": 0.0124,
+      "weight": 0.5424
+    },
+    {
+      "ticker": "PLTR",
+      "ret": 1.7568,
+      "impact": 0.0114,
+      "weight": 0.6472
+    },
+    {
+      "ticker": "AMZN",
+      "ret": 0.2566,
+      "impact": 0.0106,
+      "weight": 4.1256
     },
     {
       "ticker": "GEV",
-      "ret": 2.569,
+      "ret": 2.8398,
+      "impact": 0.0082,
+      "weight": 0.2872
+    },
+    {
+      "ticker": "WDC",
+      "ret": 3.9543,
       "impact": 0.0073,
-      "weight": 0.2858
+      "weight": 0.1839
     }
   ],
   "top_negative": [
     {
       "ticker": "NVDA",
-      "ret": -2.4753,
-      "impact": -0.1075,
-      "weight": 4.3413
+      "ret": -2.2286,
+      "impact": -0.097,
+      "weight": 4.3509
     },
     {
       "ticker": "AAPL",
-      "ret": -1.004,
-      "impact": -0.072,
-      "weight": 7.1712
+      "ret": -1.1753,
+      "impact": -0.0843,
+      "weight": 7.1701
     },
     {
       "ticker": "BRK-B",
-      "ret": -0.9566,
-      "impact": -0.0169,
-      "weight": 1.7703
+      "ret": -1.32,
+      "impact": -0.0233,
+      "weight": 1.7662
     },
     {
-      "ticker": "JNJ",
-      "ret": -1.3389,
-      "impact": -0.0124,
-      "weight": 0.923
+      "ticker": "GOOG",
+      "ret": -0.4714,
+      "impact": -0.0228,
+      "weight": 4.8339
     },
     {
-      "ticker": "MRK",
-      "ret": -2.4282,
-      "impact": -0.0122,
-      "weight": 0.5007
+      "ticker": "GOOGL",
+      "ret": -0.4089,
+      "impact": -0.02,
+      "weight": 4.8987
     },
     {
       "ticker": "V",
-      "ret": -1.0124,
-      "impact": -0.012,
-      "weight": 1.1851
+      "ret": -1.5921,
+      "impact": -0.0188,
+      "weight": 1.1811
     },
     {
-      "ticker": "JPM",
-      "ret": -0.9929,
-      "impact": -0.0115,
-      "weight": 1.1584
+      "ticker": "JNJ",
+      "ret": -1.7897,
+      "impact": -0.0165,
+      "weight": 0.9216
+    },
+    {
+      "ticker": "LLY",
+      "ret": -0.8945,
+      "impact": -0.0162,
+      "weight": 1.8077
     },
     {
       "ticker": "XOM",
-      "ret": -1.2431,
-      "impact": -0.0113,
-      "weight": 0.9124
+      "ret": -1.6928,
+      "impact": -0.0154,
+      "weight": 0.9107
     },
     {
-      "ticker": "IBM",
-      "ret": -2.6408,
-      "impact": -0.0099,
-      "weight": 0.3734
-    },
-    {
-      "ticker": "PFE",
-      "ret": -4.2918,
-      "impact": -0.0098,
-      "weight": 0.2282
+      "ticker": "JPM",
+      "ret": -1.3057,
+      "impact": -0.0151,
+      "weight": 1.1573
     }
   ]
 }
