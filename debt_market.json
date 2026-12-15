@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-14",
-  "generated": "2026-12-15 13:29 UTC",
+  "as_of": "2026-12-15",
+  "generated": "2026-12-15 16:04 UTC",
   "risk": {
     "score": 93,
     "regime": "HIGH STRESS",
     "components": {
       "Rate Vol (MOVE)": {
-        "pct": 75.90361445783132,
+        "pct": 75.72115384615384,
         "weight": 0.25
       },
       "HY Credit": {
@@ -26,30 +26,30 @@
   "panels": {
     "MOVE": {
       "metrics": {
-        "last": 92.36000061035156,
-        "d1": 87.58999633789062,
-        "w1": 94.25,
+        "last": 92.1635971069336,
+        "d1": 92.36000061035156,
+        "w1": 93.51000213623047,
         "m1": 98.79000091552734,
-        "last_dt": "2026-12-14",
+        "last_dt": "2026-12-15",
         "dod": [
-          477.00042724609375,
-          5.445832254701766
+          -19.640350341796875,
+          -0.21264995898663264
         ],
         "wow": [
-          -188.99993896484375,
-          -2.005304392199936
+          -134.6405029296875,
+          -1.4398513512333788
         ],
         "mom": [
-          -643.0000305175781,
-          -6.5087561955525235
+          -662.640380859375,
+          -6.707565287158779
         ]
       },
       "trend": {
         "trend": "Falling",
-        "change": false,
-        "score": 0,
-        "strength": "-",
-        "z": -0.6231716105358502
+        "change": true,
+        "score": 35,
+        "strength": "Weak",
+        "z": -0.7301030052834243
       },
       "kind": "vol",
       "name": "MOVE"
@@ -258,6 +258,7 @@
       "Regime: Bear Flattener \u2014 short rates rising faster \u2014 Fed staying higher. \u2192 Squeezes bank margins."
     ],
     "trend": [
+      "MOVE: possible reversal \u2014 volatility turning DOWN (calming) [early/low-conviction, 35/100]",
       "HY OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 15/100]",
       "BBB OAS: possible reversal \u2014 spreads turning WIDER (credit risk building) [early/low-conviction, 13/100]",
       "2-10 Spread: possible reversal \u2014 curve flattening (watch for inversion) [early/low-conviction, 16/100]",
