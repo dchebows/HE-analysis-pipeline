@@ -1,28 +1,28 @@
 {
   "ticker": "^IXIC",
-  "forecast_date": "2026-12-16",
-  "based_on_date": "2026-12-15",
-  "based_on_close": 23353.701171875,
-  "vix": 31.809999465942383,
+  "forecast_date": "2026-12-15",
+  "based_on_date": "2026-12-14",
+  "based_on_close": 23308.75,
+  "vix": 31.719999313354492,
   "regime": "get_out",
-  "forecast_high": 23750.311645138016,
-  "forecast_low": 22616.999288402763,
-  "high_pct": 1.6982767328574708,
-  "low_pct": -3.154540164963021,
-  "range_width": 1133.3123567352523,
+  "forecast_high": 23754.71938606113,
+  "forecast_low": 22551.547814262605,
+  "high_pct": 1.9133131809347546,
+  "low_pct": -3.2485748302135242,
+  "range_width": 1203.1715717985244,
   "floor_active": true,
   "reference_levels": {
-    "trr_50": 23543.74487756655,
-    "llr_95": 22669.973270658313,
-    "llr_90": 22625.276299345955,
-    "llr_80": 22814.86899374292
+    "trr_50": 23509.0313759547,
+    "llr_95": 22400.96863253973,
+    "llr_90": 22598.673842158187,
+    "llr_80": 22753.17843853655
   },
   "risks": [
-    "Range persistence detected (1.00x median) \u2014 floor applied",
+    "Range persistence detected (1.90x median) \u2014 floor applied",
     "Get_out regime active \u2014 model reliability reduced",
-    "Predicted range (4.85%) above 90th percentile for regime"
+    "Predicted range (5.16%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-15 11:07:45 EST",
+  "timestamp": "2026-12-16 04:57:05 EST",
   "model_version": "v5",
   "status": "success"
 }
