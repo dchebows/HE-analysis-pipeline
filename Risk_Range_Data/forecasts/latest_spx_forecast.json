@@ -1,26 +1,26 @@
 {
   "ticker": "^GSPC",
-  "forecast_date": "2026-12-15",
-  "based_on_date": "2026-12-14",
-  "based_on_close": 6984.580078125,
-  "vix": 24.610000610351562,
+  "forecast_date": "2026-12-17",
+  "based_on_date": "2026-12-16",
+  "based_on_close": 6974.080078125,
+  "vix": 23.770000457763672,
   "regime": "chop",
-  "forecast_high": 7055.782443248795,
-  "forecast_low": 6794.922703120936,
-  "high_pct": 1.0194222748879878,
-  "low_pct": -2.71537261915075,
-  "range_width": 260.85974012785937,
+  "forecast_high": 7063.100709922691,
+  "forecast_low": 6761.380663682911,
+  "high_pct": 1.2764498084401732,
+  "low_pct": -3.0498562112764485,
+  "range_width": 301.72004623977955,
   "floor_active": true,
   "reference_levels": {
-    "trr_50": 7012.944400836275,
-    "llr_90": 6779.544959024297,
-    "llr_80": 6827.339276284217
+    "trr_50": 7003.908993978382,
+    "llr_90": 6786.845309073397,
+    "llr_80": 6846.234401283006
   },
   "risks": [
-    "Range persistence detected (2.21x median) \u2014 floor applied",
-    "Predicted range (3.73%) above 90th percentile for regime"
+    "Range persistence detected (1.10x median) \u2014 floor applied",
+    "Predicted range (4.33%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-16 04:56:15 EST",
+  "timestamp": "2026-12-16 21:38:11 EST",
   "model_version": "v4",
   "status": "success"
 }
