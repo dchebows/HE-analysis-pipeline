@@ -1,24 +1,24 @@
 {
   "as_of": "2026-12-16",
-  "generated": "2026-12-16 23:34 UTC",
+  "generated": "2026-12-17 02:31 UTC",
   "risk": {
     "score": 91,
     "regime": "HIGH STRESS",
     "components": {
       "Rate Vol (MOVE)": {
-        "pct": 68.75,
+        "pct": 68.9156626506024,
         "weight": 0.25
       },
       "HY Credit": {
-        "pct": 98.85844748858447,
+        "pct": 99.08466819221968,
         "weight": 0.3
       },
       "IG Credit (BBB)": {
-        "pct": 96.11872146118722,
+        "pct": 96.33867276887872,
         "weight": 0.2
       },
       "Yield Curve (2-10)": {
-        "pct": 98.79807692307692,
+        "pct": 98.79518072289157,
         "weight": 0.25
       }
     }
@@ -49,7 +49,7 @@
         "change": true,
         "score": 48,
         "strength": "Moderate",
-        "z": -1.57748127586443
+        "z": -1.57748127586442
       },
       "kind": "vol",
       "name": "MOVE"
@@ -79,7 +79,7 @@
         "change": true,
         "score": 17,
         "strength": "Weak",
-        "z": 2.093033729001025
+        "z": 2.093033729001026
       },
       "kind": "credit",
       "name": "HY OAS"
@@ -109,7 +109,7 @@
         "change": true,
         "score": 16,
         "strength": "Weak",
-        "z": 1.9613972066357712
+        "z": 1.961397206635768
       },
       "kind": "credit",
       "name": "BBB OAS"
@@ -240,7 +240,7 @@
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": -0.7193234386789803
+        "z": -0.7193234386790107
       },
       "kind": "rate",
       "name": "2-Yr Yield"
