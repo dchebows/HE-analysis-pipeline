@@ -1,27 +1,26 @@
 {
   "ticker": "^GSPC",
-  "forecast_date": "2026-12-18",
-  "based_on_date": "2026-12-17",
-  "based_on_close": 7196.60009765625,
-  "vix": 20.3799991607666,
-  "regime": "chop",
-  "forecast_high": 7278.812478989547,
-  "forecast_low": 7003.452442471547,
-  "high_pct": 1.1423780704456794,
-  "low_pct": -2.683873670396191,
-  "range_width": 275.360036518,
-  "floor_active": true,
+  "forecast_date": "2026-12-21",
+  "based_on_date": "2026-12-18",
+  "based_on_close": 7301.330078125,
+  "vix": 17.389999389648438,
+  "regime": "investible",
+  "forecast_high": 7366.966290127599,
+  "forecast_low": 7081.439882581121,
+  "high_pct": 0.8989623986353773,
+  "low_pct": -3.0116457301756046,
+  "range_width": 285.52640754647746,
+  "floor_active": false,
   "reference_levels": {
-    "trr_50": 7246.725163639884,
-    "llr_90": 7029.161442749946,
-    "llr_80": 7067.627431601919
+    "trr_50": 7355.495735185275,
+    "llr_90": 7168.023197182752,
+    "llr_80": 7239.062787299555
   },
   "risks": [
-    "Range persistence detected (1.00x median) \u2014 floor applied",
-    "High VIX velocity (19.8%) \u2014 elevated tail risk",
-    "Predicted range (3.83%) above 90th percentile for regime"
+    "High VIX velocity (26.8%) \u2014 elevated tail risk",
+    "Predicted range (3.91%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-17 20:37:40 EST",
+  "timestamp": "2026-12-18 20:29:08 EST",
   "model_version": "v4",
   "status": "success"
 }
