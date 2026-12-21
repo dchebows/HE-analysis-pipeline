@@ -1,8 +1,8 @@
 {
-  "gamma_throttle": -5.81,
-  "rv_10day": 27.23,
-  "vix": 17.39,
-  "dist_to_flip_pct": -0.32,
+  "gamma_throttle": -2.18,
+  "rv_10day": 26.75,
+  "vix": 17.0,
+  "dist_to_flip_pct": -0.1,
   "regime": "TRANSITION ZONE",
   "regime_description": "Gamma near neutral. Regime could flip. Elevated uncertainty.",
   "risk_level": "ELEVATED",
@@ -10,15 +10,15 @@
   "vol_signal": "CAUTION - REDUCE EXPOSURE",
   "dir_signal": "NO CLEAR DIRECTION",
   "key_levels": {
-    "gamma_flip": 7325.0,
-    "put_wall": 7105.0,
-    "call_wall": 7520.0,
-    "danger_zone": 6959.0
+    "gamma_flip": 7356.0,
+    "put_wall": 7136.0,
+    "call_wall": 7570.0,
+    "danger_zone": 6989.0
   },
-  "spx_gamma": -6.45,
-  "spx_spot": 7301.33,
-  "spx_flip": 7324.92,
-  "timestamp": "2026-12-19 00:25:40",
+  "spx_gamma": -2.51,
+  "spx_spot": 7349.16,
+  "spx_flip": 7356.44,
+  "timestamp": "2026-12-21 21:41:40",
   "symbol": "_SPX",
   "data_source": "CBOE delayed quotes"
 }
