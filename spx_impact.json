@@ -1,131 +1,131 @@
 {
-  "trading_date": "2026-12-21",
-  "generated": "2026-12-22 21:16:31",
-  "n_stocks": 503,
+  "trading_date": "2026-12-23",
+  "generated": "2026-12-23 21:34:33",
+  "n_stocks": 64,
   "n_total": 503,
-  "spx_est_move": 0.7904,
+  "spx_est_move": 0.5819,
   "top_positive": [
     {
-      "ticker": "GOOGL",
-      "ret": 2.7151,
-      "impact": 0.1376,
-      "weight": 5.069
-    },
-    {
-      "ticker": "GOOG",
-      "ret": 2.6058,
-      "impact": 0.1303,
-      "weight": 5.0008
+      "ticker": "AMD",
+      "ret": 2.5187,
+      "impact": 0.1464,
+      "weight": 5.8144
     },
     {
       "ticker": "AAPL",
-      "ret": 1.2583,
-      "impact": 0.0888,
-      "weight": 7.0587
-    },
-    {
-      "ticker": "AMZN",
-      "ret": 1.982,
-      "impact": 0.0832,
-      "weight": 4.1956
+      "ret": 0.2606,
+      "impact": 0.0934,
+      "weight": 35.8519
     },
     {
       "ticker": "MSFT",
-      "ret": 1.4619,
-      "impact": 0.0709,
-      "weight": 4.8467
-    },
-    {
-      "ticker": "AVGO",
-      "ret": 2.4236,
-      "impact": 0.0641,
-      "weight": 2.6462
-    },
-    {
-      "ticker": "META",
-      "ret": 1.4078,
-      "impact": 0.0375,
-      "weight": 2.6613
+      "ret": 0.2833,
+      "impact": 0.0697,
+      "weight": 24.6225
     },
     {
       "ticker": "GE",
-      "ret": 2.8812,
-      "impact": 0.0147,
-      "weight": 0.5113
+      "ret": 2.3454,
+      "impact": 0.0622,
+      "weight": 2.6509
     },
     {
-      "ticker": "V",
-      "ret": 1.0486,
-      "impact": 0.0122,
-      "weight": 1.1632
+      "ticker": "STX",
+      "ret": 3.0466,
+      "impact": 0.0305,
+      "weight": 1.0024
     },
     {
-      "ticker": "CVX",
-      "ret": 1.8547,
-      "impact": 0.0107,
-      "weight": 0.578
+      "ticker": "KLAC",
+      "ret": 1.5679,
+      "impact": 0.0207,
+      "weight": 1.3196
+    },
+    {
+      "ticker": "MRVL",
+      "ret": 1.8882,
+      "impact": 0.0201,
+      "weight": 1.0663
+    },
+    {
+      "ticker": "PH",
+      "ret": 1.2908,
+      "impact": 0.0112,
+      "weight": 0.8669
+    },
+    {
+      "ticker": "ISRG",
+      "ret": 0.9914,
+      "impact": 0.0108,
+      "weight": 1.0889
+    },
+    {
+      "ticker": "HUM",
+      "ret": 2.8044,
+      "impact": 0.0106,
+      "weight": 0.3762
     }
   ],
   "top_negative": [
     {
-      "ticker": "AMD",
-      "ret": -1.5404,
-      "impact": -0.0172,
-      "weight": 1.1195
-    },
-    {
-      "ticker": "AMAT",
-      "ret": -3.2017,
-      "impact": -0.0108,
-      "weight": 0.3358
-    },
-    {
-      "ticker": "TSLA",
-      "ret": -0.4551,
-      "impact": -0.01,
-      "weight": 2.2045
-    },
-    {
-      "ticker": "MU",
-      "ret": -0.79,
-      "impact": -0.0098,
-      "weight": 1.2444
-    },
-    {
-      "ticker": "LRCX",
-      "ret": -3.0683,
-      "impact": -0.0098,
-      "weight": 0.3199
-    },
-    {
-      "ticker": "KLAC",
-      "ret": -3.7822,
-      "impact": -0.0097,
-      "weight": 0.2564
+      "ticker": "EXPE",
+      "ret": -2.5463,
+      "impact": -0.0051,
+      "weight": 0.1991
     },
     {
       "ticker": "COST",
-      "ret": -1.0048,
-      "impact": -0.0066,
-      "weight": 0.6612
+      "ret": -0.1079,
+      "impact": -0.0036,
+      "weight": 3.3461
     },
     {
-      "ticker": "HD",
-      "ret": -1.3968,
-      "impact": -0.0065,
-      "weight": 0.4689
+      "ticker": "OXY",
+      "ret": -0.8402,
+      "impact": -0.0031,
+      "weight": 0.3741
     },
     {
-      "ticker": "TJX",
-      "ret": -2.6284,
-      "impact": -0.0056,
-      "weight": 0.214
+      "ticker": "LNG",
+      "ret": -0.6293,
+      "impact": -0.0029,
+      "weight": 0.4553
     },
     {
-      "ticker": "QCOM",
-      "ret": -2.1913,
-      "impact": -0.0054,
-      "weight": 0.2462
+      "ticker": "TDY",
+      "ret": -0.8862,
+      "impact": -0.002,
+      "weight": 0.2222
+    },
+    {
+      "ticker": "SWKS",
+      "ret": -0.9007,
+      "impact": -0.0012,
+      "weight": 0.1322
+    },
+    {
+      "ticker": "LYB",
+      "ret": -1.0362,
+      "impact": -0.0011,
+      "weight": 0.109
+    },
+    {
+      "ticker": "CLX",
+      "ret": -0.9267,
+      "impact": -0.0008,
+      "weight": 0.0905
+    },
+    {
+      "ticker": "NDSN",
+      "ret": -0.5485,
+      "impact": -0.0007,
+      "weight": 0.1296
+    },
+    {
+      "ticker": "IDXX",
+      "ret": -0.0717,
+      "impact": -0.0003,
+      "weight": 0.4112
     }
   ]
 }
