@@ -1,6 +1,6 @@
 ================================================================================
   MULTI-ASSET DAILY ACTION SIGNALS
-  Generated: 2026-12-24 13:51:27
+  Generated: 2026-12-24 13:55:48
 ================================================================================
 
 SUMMARY TABLE:
@@ -8,10 +8,10 @@ SUMMARY TABLE:
 ASSET    │ ACTION       │     ΔDay │ TGT% │ DNGR │  SHRP │   CAGR │  MaxDD │ TREND  
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 SPX      │ 🟢 BUY        │      +5% │  51% │   56 │  0.95 │   9.1% │  -9.8% │ BEARISH
-GOLD     │ 🟢 BUY        │      +9% │  40% │   62 │  0.98 │  12.3% │  -8.7% │ BEARISH
+GOLD     │ 🟢 BUY        │      +9% │  40% │   62 │  0.99 │  12.4% │  -8.7% │ BEARISH
 COMPQ    │ 🔴 SELL       │      -4% │  37% │   64 │  1.00 │  11.5% │ -11.6% │ BEARISH
 RUT      │ ⏸️ HOLD      │        — │  49% │   57 │  0.83 │   7.9% │  -8.4% │ BEARISH
-USD      │ ⏸️ HOLD      │        — │ 100% │   25 │ -0.18 │   1.2% │  -7.6% │ NEUTRAL
+USD      │ ⏸️ HOLD      │        — │ 100% │   20 │ -0.18 │   1.2% │  -7.6% │ NEUTRAL
 
 Legend: ΔDay = Position % change to reach target | TGT% = Target Position
         DNGR = Danger Score | SHRP = Sharpe | CAGR = Annual Return | MaxDD = Max Drawdown
@@ -95,8 +95,8 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
   ────────────────────────────────────────────────────
   Metric                         D1
   ────────────────────────────────────────────────────
-  Sharpe                       0.98
-  CAGR                        12.3%
+  Sharpe                       0.99
+  CAGR                        12.4%
   Max Drawdown                -8.7%
   Avg Exposure                  50%
 
@@ -195,21 +195,21 @@ Legend: ΔDay = Position % change to reach target | TGT% = Target Position
     Cash:      $         0  (0%)
     → No trade needed
 
-  ZONE: SAFE  |  Danger: 25/100
+  ZONE: SAFE  |  Danger: 20/100
 
   SIGNAL BREAKDOWN:
   ────────────────────────────────────────────────────
   Signal                          Value   Points
   ────────────────────────────────────────────────────
-  V5B Score                      -0.077       10
-  Score Velocity                 -0.200       10
+  V5B Score                      -0.074       10
+  Score Velocity                 -0.199        5
   TREND                         NEUTRAL        5
   TRADE                         BULLISH        0
-  ^VIX Level                       15.5        0
-  ^VIX Accel                     -24.1%        0
+  ^VIX Level                       15.4        0
+  ^VIX Accel                     -24.2%        0
   Mkt Drawdown                    -0.4%        0
   ────────────────────────────────────────────────────
-  TOTAL DANGER                                25
+  TOTAL DANGER                                20
 
   BACKTEST CONTEXT:
   ────────────────────────────────────────────────────
