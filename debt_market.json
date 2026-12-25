@@ -1,24 +1,24 @@
 {
   "as_of": "2026-12-24",
-  "generated": "2026-12-24 22:11 UTC",
+  "generated": "2026-12-25 02:38 UTC",
   "risk": {
     "score": 87,
     "regime": "HIGH STRESS",
     "components": {
       "Rate Vol (MOVE)": {
-        "pct": 62.11031175059952,
+        "pct": 62.25961538461539,
         "weight": 0.25
       },
       "HY Credit": {
-        "pct": 93.39407744874715,
+        "pct": 93.60730593607306,
         "weight": 0.3
       },
       "IG Credit (BBB)": {
-        "pct": 94.30523917995444,
+        "pct": 94.52054794520548,
         "weight": 0.2
       },
       "Yield Curve (2-10)": {
-        "pct": 98.3173076923077,
+        "pct": 98.3132530120482,
         "weight": 0.25
       }
     }
@@ -49,7 +49,7 @@
         "change": true,
         "score": 17,
         "strength": "Weak",
-        "z": -2.0079022738376815
+        "z": -2.0079022738376686
       },
       "kind": "vol",
       "name": "MOVE"
@@ -79,7 +79,7 @@
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": 0.4947913503551104
+        "z": 0.4947913503551126
       },
       "kind": "credit",
       "name": "HY OAS"
@@ -109,7 +109,7 @@
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": 0.8635175612124348
+        "z": 0.8635175612124586
       },
       "kind": "credit",
       "name": "BBB OAS"
@@ -139,7 +139,7 @@
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": 0.09009809113509919
+        "z": 0.09009809113512814
       },
       "kind": "credit",
       "name": "CCC OAS"
@@ -169,7 +169,7 @@
         "change": false,
         "score": 0,
         "strength": "-",
-        "z": -1.3319422690609197
+        "z": -1.3319422690609175
       },
       "kind": "curve",
       "name": "2-10 Spread",
@@ -240,7 +240,7 @@
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": 1.0189661547967044
+        "z": 1.0189661547966857
       },
       "kind": "rate",
       "name": "2-Yr Yield"
