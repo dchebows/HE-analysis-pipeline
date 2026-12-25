@@ -1,26 +1,27 @@
 {
   "ticker": "^IXIC",
-  "forecast_date": "2026-12-24",
-  "based_on_date": "2026-12-23",
-  "based_on_close": 25028.962890625,
-  "vix": 21.06999969482422,
+  "forecast_date": "2026-12-25",
+  "based_on_date": "2026-12-24",
+  "based_on_close": 25187.150390625,
+  "vix": 20.139999389648438,
   "regime": "chop",
-  "forecast_high": 25410.366744402912,
-  "forecast_low": 24226.126800427068,
-  "high_pct": 1.5238500110636761,
-  "low_pct": -3.2076282733178982,
-  "range_width": 1184.2399439758447,
+  "forecast_high": 25532.823403506005,
+  "forecast_low": 24560.052937722987,
+  "high_pct": 1.3724181081225812,
+  "low_pct": -2.489751493028871,
+  "range_width": 972.7704657830182,
   "floor_active": false,
   "reference_levels": {
-    "trr_50": 25158.17207482317,
-    "llr_95": 24300.681514534237,
-    "llr_90": 24541.75061562247,
-    "llr_80": 24556.130418725643
+    "trr_50": 25371.05967826583,
+    "llr_95": 24569.42916127626,
+    "llr_90": 24736.5500119237,
+    "llr_80": 24869.41087506041
   },
   "risks": [
-    "Predicted range (4.73%) above 90th percentile for regime"
+    "High VXN velocity (15.1%) \u2014 elevated tail risk",
+    "Predicted range (3.86%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-23 21:51:10 EST",
+  "timestamp": "2026-12-24 21:42:49 EST",
   "model_version": "v5",
   "status": "success"
 }
