@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-24",
-  "corr_as_of": "2026-12-23",
+  "corr_as_of": "2026-12-24",
   "corr_mode": "levels",
-  "generated": "2026-12-25 03:21 UTC",
+  "generated": "2026-12-26 03:20 UTC",
   "vol_metrics": {
     "^VIX": {
       "last": 14.819999694824219,
@@ -83,11 +83,11 @@
   },
   "correlations": {
     "SPX": {
-      "15d": -0.19,
-      "30d": -0.44,
-      "90d": -0.74,
+      "15d": -0.04,
+      "30d": -0.31,
+      "90d": -0.73,
       "120d": -0.71,
-      "180d": -0.12,
+      "180d": -0.14,
       "hi_52w": 0.69,
       "lo_52w": -0.9,
       "pct_neg": 69,
@@ -95,10 +95,10 @@
       "flipped": false
     },
     "OIL": {
-      "15d": -0.2,
+      "15d": -0.1,
       "30d": -0.59,
-      "90d": -0.34,
-      "120d": -0.04,
+      "90d": -0.37,
+      "120d": -0.06,
       "180d": -0.18,
       "hi_52w": 0.94,
       "lo_52w": -0.87,
@@ -107,8 +107,8 @@
       "flipped": false
     },
     "GOLD": {
-      "15d": -0.9,
-      "30d": -0.37,
+      "15d": -0.89,
+      "30d": -0.27,
       "90d": -0.93,
       "120d": -0.9,
       "180d": -0.92,
@@ -119,11 +119,11 @@
       "flipped": false
     },
     "BTC": {
-      "15d": -0.55,
-      "30d": -0.91,
-      "90d": -0.79,
-      "120d": -0.61,
-      "180d": -0.58,
+      "15d": -0.43,
+      "30d": -0.89,
+      "90d": -0.81,
+      "120d": -0.62,
+      "180d": -0.59,
       "hi_52w": 0.77,
       "lo_52w": -0.95,
       "pct_neg": 68,
@@ -143,8 +143,8 @@
       "\ud83d\udfe2 Cross-asset vol BROADLY CALM (0/4 up WoW) \u2014 risk-on / complacent backdrop."
     ],
     "corr": [
-      "**BTC-USD strongly inverse** (30D -0.91, 68% time negative) \u2014 relationship intact.",
-      "Gold-USD: 30D -0.37 (52wk range -0.92 to +0.36, 94% negative) \u2014 the classic dollar barometer."
+      "**BTC-USD strongly inverse** (30D -0.89, 68% time negative) \u2014 relationship intact.",
+      "Gold-USD: 30D -0.27 (52wk range -0.92 to +0.36, 94% negative) \u2014 the classic dollar barometer."
     ],
     "vol_breadth": {
       "rising": 0,
