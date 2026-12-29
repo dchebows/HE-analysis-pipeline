@@ -1,5 +1,5 @@
 {
-  "gamma_throttle": 5.58,
+  "gamma_throttle": 5.72,
   "rv_10day": 21.04,
   "vix": 15.43,
   "dist_to_flip_pct": 0.3,
@@ -15,10 +15,10 @@
     "call_wall": 7642.0,
     "danger_zone": 7027.0
   },
-  "spx_gamma": 11.06,
+  "spx_gamma": 11.39,
   "spx_spot": 7418.97,
-  "spx_flip": 7396.62,
-  "timestamp": "2026-12-28 23:47:40",
+  "spx_flip": 7397.08,
+  "timestamp": "2026-12-29 01:04:42",
   "symbol": "_SPX",
   "data_source": "CBOE delayed quotes"
 }
