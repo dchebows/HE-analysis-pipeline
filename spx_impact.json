@@ -1,131 +1,131 @@
 {
-  "trading_date": "2026-12-28",
-  "generated": "2026-12-28 23:13:39",
+  "trading_date": "2026-12-29",
+  "generated": "2026-12-29 21:40:54",
   "n_stocks": 503,
   "n_total": 503,
-  "spx_est_move": -0.2222,
+  "spx_est_move": -0.3917,
   "top_positive": [
     {
-      "ticker": "AVGO",
-      "ret": 1.4408,
-      "impact": 0.0391,
-      "weight": 2.7118
+      "ticker": "CSCO",
+      "ret": 2.0802,
+      "impact": 0.0156,
+      "weight": 0.7493
     },
     {
-      "ticker": "LRCX",
-      "ret": 3.8425,
-      "impact": 0.0125,
-      "weight": 0.3258
+      "ticker": "MRNA",
+      "ret": 6.8904,
+      "impact": 0.0099,
+      "weight": 0.143
     },
     {
-      "ticker": "INTC",
-      "ret": 2.4006,
-      "impact": 0.0105,
-      "weight": 0.4357
-    },
-    {
-      "ticker": "CVX",
-      "ret": 1.6593,
-      "impact": 0.0097,
-      "weight": 0.5836
-    },
-    {
-      "ticker": "AMAT",
-      "ret": 2.1746,
-      "impact": 0.0073,
-      "weight": 0.3356
+      "ticker": "PANW",
+      "ret": 1.5197,
+      "impact": 0.0089,
+      "weight": 0.5871
     },
     {
       "ticker": "XOM",
-      "ret": 0.7742,
-      "impact": 0.0071,
-      "weight": 0.9235
+      "ret": 0.8922,
+      "impact": 0.0083,
+      "weight": 0.9355
     },
     {
-      "ticker": "AMD",
-      "ret": 0.6298,
-      "impact": 0.0071,
-      "weight": 1.1239
-    },
-    {
-      "ticker": "UNH",
-      "ret": 1.3872,
-      "impact": 0.0062,
-      "weight": 0.4464
-    },
-    {
-      "ticker": "KLAC",
-      "ret": 2.2799,
+      "ticker": "PLTR",
+      "ret": 0.8268,
       "impact": 0.0059,
-      "weight": 0.2591
+      "weight": 0.7076
     },
     {
-      "ticker": "KO",
-      "ret": 0.8398,
-      "impact": 0.0048,
-      "weight": 0.5724
+      "ticker": "CRWD",
+      "ret": 1.4849,
+      "impact": 0.0057,
+      "weight": 0.3819
+    },
+    {
+      "ticker": "FTNT",
+      "ret": 2.5741,
+      "impact": 0.0055,
+      "weight": 0.2152
+    },
+    {
+      "ticker": "CVX",
+      "ret": 0.9005,
+      "impact": 0.0053,
+      "weight": 0.5912
+    },
+    {
+      "ticker": "LLY",
+      "ret": 0.3083,
+      "impact": 0.0052,
+      "weight": 1.6941
+    },
+    {
+      "ticker": "BRK-B",
+      "ret": 0.2868,
+      "impact": 0.0051,
+      "weight": 1.768
     }
   ],
   "top_negative": [
     {
-      "ticker": "GOOG",
-      "ret": -1.1895,
-      "impact": -0.0586,
-      "weight": 4.9278
-    },
-    {
       "ticker": "GOOGL",
-      "ret": -0.9389,
-      "impact": -0.047,
-      "weight": 5.0037
+      "ret": -1.5888,
+      "impact": -0.0786,
+      "weight": 4.9442
     },
     {
-      "ticker": "TSLA",
-      "ret": -1.9542,
-      "impact": -0.0418,
-      "weight": 2.1392
+      "ticker": "GOOG",
+      "ret": -1.4033,
+      "impact": -0.0685,
+      "weight": 4.8784
     },
     {
-      "ticker": "AAPL",
-      "ret": -0.5526,
-      "impact": -0.0387,
-      "weight": 7.0072
-    },
-    {
-      "ticker": "MSFT",
-      "ret": -0.6215,
-      "impact": -0.03,
-      "weight": 4.8305
-    },
-    {
-      "ticker": "META",
-      "ret": -1.0558,
-      "impact": -0.0276,
-      "weight": 2.6143
+      "ticker": "NVDA",
+      "ret": -1.2267,
+      "impact": -0.0581,
+      "weight": 4.7359
     },
     {
       "ticker": "MU",
-      "ret": -1.8131,
-      "impact": -0.0215,
-      "weight": 1.1835
+      "ret": -4.544,
+      "impact": -0.0515,
+      "weight": 1.1343
     },
     {
-      "ticker": "DELL",
-      "ret": -3.2674,
-      "impact": -0.0102,
-      "weight": 0.3128
+      "ticker": "AVGO",
+      "ret": -1.5193,
+      "impact": -0.0407,
+      "weight": 2.6814
+    },
+    {
+      "ticker": "META",
+      "ret": -0.9656,
+      "impact": -0.0251,
+      "weight": 2.5996
+    },
+    {
+      "ticker": "MSFT",
+      "ret": -0.4076,
+      "impact": -0.0197,
+      "weight": 4.8303
+    },
+    {
+      "ticker": "AMD",
+      "ret": -1.4831,
+      "impact": -0.0165,
+      "weight": 1.1118
     },
     {
       "ticker": "ORCL",
-      "ret": -1.941,
-      "impact": -0.0101,
-      "weight": 0.5184
+      "ret": -2.0814,
+      "impact": -0.0106,
+      "weight": 0.5096
     },
     {
-      "ticker": "MRNA",
-      "ret": -6.394,
-      "impact": -0.0085,
-      "weight": 0.1333
+      "ticker": "NFLX",
+      "ret": -2.4303,
+      "impact": -0.0089,
+      "weight": 0.3645
     }
   ]
 }
