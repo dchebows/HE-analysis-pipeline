@@ -1,24 +1,24 @@
 {
   "as_of": "2026-12-29",
-  "generated": "2026-12-29 22:50 UTC",
+  "generated": "2026-12-30 02:46 UTC",
   "risk": {
     "score": 89,
     "regime": "HIGH STRESS",
     "components": {
       "Rate Vol (MOVE)": {
-        "pct": 73.07692307692307,
+        "pct": 73.25301204819277,
         "weight": 0.25
       },
       "HY Credit": {
-        "pct": 93.15068493150685,
+        "pct": 93.36384439359267,
         "weight": 0.3
       },
       "IG Credit (BBB)": {
-        "pct": 94.97716894977168,
+        "pct": 95.19450800915332,
         "weight": 0.2
       },
       "Yield Curve (2-10)": {
-        "pct": 96.39423076923077,
+        "pct": 96.3855421686747,
         "weight": 0.25
       }
     }
@@ -49,7 +49,7 @@
         "change": false,
         "score": 0,
         "strength": "-",
-        "z": -1.032375159846515
+        "z": -1.0323751598465067
       },
       "kind": "vol",
       "name": "MOVE"
@@ -79,7 +79,7 @@
         "change": false,
         "score": 0,
         "strength": "-",
-        "z": 0.3204355896073087
+        "z": 0.3204355896073089
       },
       "kind": "credit",
       "name": "HY OAS"
@@ -109,7 +109,7 @@
         "change": true,
         "score": 35,
         "strength": "Weak",
-        "z": 0.8066692531298202
+        "z": 0.8066692531298012
       },
       "kind": "credit",
       "name": "BBB OAS"
@@ -139,7 +139,7 @@
         "change": false,
         "score": 0,
         "strength": "-",
-        "z": 0.15819381445623248
+        "z": 0.15819381445623104
       },
       "kind": "credit",
       "name": "CCC OAS"
@@ -240,7 +240,7 @@
         "change": false,
         "score": 0,
         "strength": "-",
-        "z": 1.046118659742615
+        "z": 1.0461186597426158
       },
       "kind": "rate",
       "name": "2-Yr Yield"
