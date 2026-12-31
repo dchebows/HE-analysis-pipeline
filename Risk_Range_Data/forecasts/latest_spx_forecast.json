@@ -1,25 +1,25 @@
 {
   "ticker": "^GSPC",
-  "forecast_date": "2026-12-30",
-  "based_on_date": "2026-12-29",
-  "based_on_close": 7393.39990234375,
-  "vix": 15.550000190734863,
+  "forecast_date": "2026-12-31",
+  "based_on_date": "2026-12-30",
+  "based_on_close": 7331.43994140625,
+  "vix": 16.81999969482422,
   "regime": "investible",
-  "forecast_high": 7444.923384708625,
-  "forecast_low": 7278.14925716537,
-  "high_pct": 0.6968848303274113,
-  "low_pct": -1.558831480789306,
-  "range_width": 166.77412754325542,
+  "forecast_high": 7387.324374710156,
+  "forecast_low": 7234.821182677234,
+  "high_pct": 0.7622572612002707,
+  "low_pct": -1.3178687884127096,
+  "range_width": 152.50319203292202,
   "floor_active": false,
   "reference_levels": {
-    "trr_50": 7417.532986484337,
-    "llr_90": 7307.841203616292,
-    "llr_80": 7314.581911862616
+    "trr_50": 7361.881628407287,
+    "llr_90": 7253.699432739674,
+    "llr_80": 7271.179671274572
   },
   "risks": [
-    "Predicted range (2.26%) above 90th percentile for regime"
+    "Predicted range (2.08%) above 90th percentile for regime"
   ],
-  "timestamp": "2026-12-29 21:53:07 EST",
+  "timestamp": "2026-12-30 21:53:42 EST",
   "model_version": "v4",
   "status": "success"
 }
