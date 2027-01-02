@@ -1,131 +1,131 @@
 {
   "trading_date": "2026-12-31",
-  "generated": "2026-12-31 21:43:20",
-  "n_stocks": 502,
+  "generated": "2027-01-01 21:41:54",
+  "n_stocks": 503,
   "n_total": 503,
-  "spx_est_move": -0.8307,
+  "spx_est_move": -0.8312,
   "top_positive": [
     {
       "ticker": "FCX",
       "ret": 12.5325,
       "impact": 0.0145,
-      "weight": 0.116
+      "weight": 0.1157
     },
     {
       "ticker": "TSLA",
       "ret": 0.6322,
       "impact": 0.014,
-      "weight": 2.2133
+      "weight": 2.2083
     },
     {
       "ticker": "XOM",
       "ret": 1.1866,
       "impact": 0.0114,
-      "weight": 0.9589
+      "weight": 0.9568
     },
     {
       "ticker": "CVX",
       "ret": 1.2904,
       "impact": 0.0078,
-      "weight": 0.6048
+      "weight": 0.6034
     },
     {
       "ticker": "ACN",
       "ret": 1.2065,
       "impact": 0.0024,
-      "weight": 0.1982
+      "weight": 0.1977
     },
     {
       "ticker": "NEM",
       "ret": 1.1263,
       "impact": 0.0018,
-      "weight": 0.1581
+      "weight": 0.1577
     },
     {
       "ticker": "COP",
       "ret": 0.7443,
       "impact": 0.0018,
-      "weight": 0.2367
+      "weight": 0.2361
     },
     {
       "ticker": "VLO",
       "ret": 0.909,
       "impact": 0.0014,
-      "weight": 0.1516
+      "weight": 0.1512
     },
     {
       "ticker": "BSX",
       "ret": 1.2574,
       "impact": 0.0012,
-      "weight": 0.0955
+      "weight": 0.0953
     },
     {
       "ticker": "MPC",
       "ret": 0.7949,
       "impact": 0.0012,
-      "weight": 0.1482
+      "weight": 0.1479
     }
   ],
   "top_negative": [
     {
       "ticker": "NVDA",
       "ret": -1.3317,
-      "impact": -0.0619,
-      "weight": 4.6467
+      "impact": -0.0617,
+      "weight": 4.6362
     },
     {
       "ticker": "AAPL",
       "ret": -0.7795,
-      "impact": -0.0549,
-      "weight": 7.0384
+      "impact": -0.0547,
+      "weight": 7.0224
     },
     {
       "ticker": "MSFT",
       "ret": -1.0516,
-      "impact": -0.0513,
-      "weight": 4.876
+      "impact": -0.0512,
+      "weight": 4.8649
     },
     {
       "ticker": "AVGO",
       "ret": -1.7374,
-      "impact": -0.0462,
-      "weight": 2.6572
+      "impact": -0.0461,
+      "weight": 2.6511
     },
     {
       "ticker": "MU",
       "ret": -2.6052,
-      "impact": -0.0288,
-      "weight": 1.1039
+      "impact": -0.0287,
+      "weight": 1.1014
     },
     {
       "ticker": "AMZN",
       "ret": -0.6695,
-      "impact": -0.0281,
-      "weight": 4.1921
+      "impact": -0.028,
+      "weight": 4.1826
     },
     {
       "ticker": "V",
       "ret": -2.0018,
-      "impact": -0.0233,
-      "weight": 1.1623
+      "impact": -0.0232,
+      "weight": 1.1597
     },
     {
       "ticker": "CSCO",
       "ret": -2.2347,
       "impact": -0.017,
-      "weight": 0.7603
+      "weight": 0.7585
     },
     {
       "ticker": "LLY",
       "ret": -0.9349,
-      "impact": -0.0159,
-      "weight": 1.6968
+      "impact": -0.0158,
+      "weight": 1.6929
     },
     {
       "ticker": "MA",
       "ret": -1.9098,
-      "impact": -0.0159,
-      "weight": 0.83
+      "impact": -0.0158,
+      "weight": 0.8282
     }
   ]
 }
