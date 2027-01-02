@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-31",
-  "corr_as_of": "2026-12-30",
+  "corr_as_of": "2026-12-31",
   "corr_mode": "levels",
-  "generated": "2027-01-01 04:00 UTC",
+  "generated": "2027-01-02 03:41 UTC",
   "vol_metrics": {
     "^VIX": {
       "last": 17.690000534057617,
@@ -83,23 +83,23 @@
   },
   "correlations": {
     "SPX": {
-      "15d": 0.34,
-      "30d": 0.07,
+      "15d": 0.45,
+      "30d": 0.11,
       "90d": -0.73,
-      "120d": -0.7,
-      "180d": -0.22,
+      "120d": -0.71,
+      "180d": -0.25,
       "hi_52w": 0.69,
       "lo_52w": -0.9,
-      "pct_neg": 69,
-      "pct_pos": 31,
+      "pct_neg": 68,
+      "pct_pos": 32,
       "flipped": true
     },
     "OIL": {
-      "15d": 0.08,
-      "30d": -0.54,
-      "90d": -0.46,
-      "120d": -0.12,
-      "180d": -0.19,
+      "15d": 0.25,
+      "30d": -0.5,
+      "90d": -0.49,
+      "120d": -0.13,
+      "180d": -0.2,
       "hi_52w": 0.94,
       "lo_52w": -0.87,
       "pct_neg": 48,
@@ -107,8 +107,8 @@
       "flipped": false
     },
     "GOLD": {
-      "15d": -0.9,
-      "30d": -0.21,
+      "15d": -0.82,
+      "30d": -0.16,
       "90d": -0.93,
       "120d": -0.91,
       "180d": -0.93,
@@ -119,11 +119,11 @@
       "flipped": false
     },
     "BTC": {
-      "15d": -0.09,
-      "30d": -0.81,
+      "15d": 0.47,
+      "30d": -0.76,
       "90d": -0.85,
-      "120d": -0.66,
-      "180d": -0.62,
+      "120d": -0.67,
+      "180d": -0.63,
       "hi_52w": 0.77,
       "lo_52w": -0.95,
       "pct_neg": 70,
@@ -144,9 +144,9 @@
       "Divergence: VXN (Nasdaq) -13% MoM vs OVX (Oil) +3% MoM \u2014 stress concentrated, not broad."
     ],
     "corr": [
-      "\ud83d\udd04 **SPX-USD correlation flipped POSITIVE** (30D +0.07) \u2014 possible regime shift.",
-      "**BTC-USD strongly inverse** (30D -0.81, 70% time negative) \u2014 relationship intact.",
-      "Gold-USD: 30D -0.21 (52wk range -0.92 to +0.36, 94% negative) \u2014 the classic dollar barometer."
+      "\ud83d\udd04 **SPX-USD correlation flipped POSITIVE** (30D +0.11) \u2014 possible regime shift.",
+      "**BTC-USD strongly inverse** (30D -0.76, 70% time negative) \u2014 relationship intact.",
+      "Gold-USD: 30D -0.16 (52wk range -0.92 to +0.36, 94% negative) \u2014 the classic dollar barometer."
     ],
     "vol_breadth": {
       "rising": 4,
